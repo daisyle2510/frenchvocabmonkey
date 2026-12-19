@@ -277,8 +277,17 @@ const mk=(w=54)=>`<svg class="mk" viewBox="0 0 120 120" width="${w}" height="${w
 let frVoice=null;
 function pickVoice(){try{const v=speechSynthesis.getVoices();frVoice=v.find(x=>/^fr(-|_)FR/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function speak(t,rate=.9){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=rate;if(musicEl&&!musicEl.paused){musicEl.volume=.06;u.onend=u.onerror=()=>{if(musicEl)musicEl.volume=.28}}speechSynthesis.speak(u)}catch(e){}}
-const canSpeak='speechSynthesis' in window;
+/* pronunciation: recorded files in audio/<word id>.mp3, browser voice only as a backup */
+const AUD={};W.forEach((x,i)=>{if(!(x.clean in AUD))AUD[x.clean]=i});
+let curA=null;
+function speak(t,rate=.9){const i=AUD[t];if(i==null)return speakTTS(t,rate);
+ try{speechSynthesis.cancel()}catch(e){}
+ try{if(curA)curA.pause();const a=new Audio('audio/'+i+'.mp3');curA=a;a.playbackRate=rate<.8?.7:1;a.preservesPitch=true;
+  let fb=false;const back=()=>{if(fb)return;fb=true;speakTTS(t,rate)};
+  if(musicEl&&!musicEl.paused){musicEl.volume=.06;a.onended=()=>{if(musicEl)musicEl.volume=.28}}
+  a.onerror=back;const p=a.play();p&&p.catch&&p.catch(back)}catch(e){speakTTS(t,rate)}}
+function speakTTS(t,rate=.9){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=rate;if(musicEl&&!musicEl.paused){musicEl.volume=.06;u.onend=u.onerror=()=>{if(musicEl)musicEl.volume=.28}}speechSynthesis.speak(u)}catch(e){}}
+const canSpeak=true;
 let SOUND=true,MUSIC=true;try{SOUND=localStorage.getItem('khi-snd')!=='0';MUSIC=localStorage.getItem('khi-mus')!=='0'}catch(e){}
 /* All sounds are synthesised here into WAV files and played with <audio>,
    which also works on iPhones in silent mode and inside sandboxed frames. */
@@ -332,7 +341,7 @@ function makeMusic(){const bpm=112,e=60/bpm/2,bars=8,o=buf(bars*8*e+0.01);
  const roots=[48,45,41,43,48,45,41,43];
  for(let i=0;i<bars*8;i++){const at=i*e;if(mel[i])mar(at,N(mel[i]));if(i%2)shk(at);if(i%4===0)bass(at,N(roots[Math.floor(i/8)]));if(i%8===4)mar(at,N(roots[Math.floor(i/8)]+24),.12,.4)}
  return toWav(o)}
-const YT='JJis0sld2cM';
+const YT='V3FT-6GOt5s';
 const useYT=!(window.claude&&window.claude.use); // claude.ai pages can't embed YouTube; the standalone page can
 let ytBox=null;
 function ytMusic(on){
