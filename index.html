@@ -203,7 +203,7 @@ header.top h1{font-size:26px;flex:1}
 </div></header>
 
 <main id="app"></main>
-<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 70px">Version 7 · Dec 19 · music: Ratatouille ambient music</p>
+<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 70px">Version 8 · Dec 20 · music: Ratatouille ambient music</p>
 
 <div class="modal hide" id="modal"><div class="card" id="modalBody"></div></div>
 
@@ -219,7 +219,7 @@ const ZONES=[
  {id:'B2',nv:'Rừng rậm',ne:'Deep jungle',nf:'Jungle profonde',df:'Des lianes emmêlées partout',lv:['B2'],label:'B2',color:'#24705a',dv:'Dây leo chằng chịt khắp nơi',de:'Tangled vines everywhere'},
  {id:'C1',nv:'Thác nước',ne:'Waterfall',nf:'Cascade',df:'Rochers glissants, saute avec soin',lv:['C1'],label:'C1',color:'#1e5c6e',dv:'Đá trơn, nhảy cho khéo',de:'Slippery rocks, jump carefully'},
  {id:'C2',nv:'Đỉnh núi chuối',ne:'Banana peak',nf:'Montagne des bananes',df:'Les bananes dorées sont juste là-haut',lv:['C2'],label:'C2',color:'#6b4a1d',dv:'Buồng chuối vàng ở ngay trên kia',de:'The golden bananas are right up there'}];
-let LANG='fr';try{LANG=localStorage.getItem('khi-lang2')||'fr'}catch(e){}
+let LANG='en';try{LANG=localStorage.getItem('khi-lang3')||'en'}catch(e){}
 const L=(v,e,f)=>LANG==='vi'?v:LANG==='fr'?(f??e):e;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’`]/g,"'").replace(/[.!?,;:…]/g,'').replace(/\s+/g,' ').trim();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -276,7 +276,7 @@ function applyLang(){W.forEach(x=>{x.m=LANG==='vi'?x.mV:(x.mE||x.mV);x.vi=LANG==
 applyLang();
 document.getElementById('snd').addEventListener('click',()=>{SOUND=!SOUND;try{localStorage.setItem('khi-snd',SOUND?'1':'0')}catch(e){}header();music(SOUND);SFX.chirp()});
 document.getElementById('mus').addEventListener('click',()=>{MUSIC=!MUSIC;try{localStorage.setItem('khi-mus',MUSIC?'1':'0')}catch(e){}header();musicStarted=false;music(MUSIC);if(MUSIC)kick()});
-document.getElementById('lang').addEventListener('click',()=>{LANG=LANG==='fr'?'en':LANG==='en'?'vi':'fr';try{localStorage.setItem('khi-lang2',LANG)}catch(e){}applyLang();if(S){if(S.mode==='quiz'&&S.cur&&S.ans===null&&S.cur.t==='fr2vi'){}draw()}else render()});
+document.getElementById('lang').addEventListener('click',()=>{LANG=LANG==='en'?'fr':LANG==='fr'?'vi':'en';try{localStorage.setItem('khi-lang3',LANG)}catch(e){}applyLang();if(S){if(S.mode==='quiz'&&S.cur&&S.ans===null&&S.cur.t==='fr2vi'){}draw()}else render()});
 
 /* ---------- state ---------- */
 let P={v:1,done:{},w:{},bananas:0,t:0};   // w[id]={r,x,m}  right, wrong, mastered
@@ -434,7 +434,7 @@ function header(){
  document.getElementById('mus').textContent=MUSIC?L('Nhạc: bật','Music on','Musique : oui'):L('Nhạc: tắt','Music off','Musique : non');
  document.getElementById('snd').textContent=SOUND?L('Âm thanh: bật','Sound on','Son : oui'):L('Âm thanh: tắt','Sound off','Son : non');
  document.getElementById('h1').textContent=L('Khỉ con đi tìm chuối','Monkey and the banana','Le singe et la banane');
- document.getElementById('lang').innerHTML=['fr','en','vi'].map(l=>l===LANG?`<b>${l.toUpperCase()}</b>`:l.toUpperCase()).join('&nbsp;·&nbsp;');
+ document.getElementById('lang').innerHTML=['en','fr','vi'].map(l=>l===LANG?`<b>${l.toUpperCase()}</b>`:l.toUpperCase()).join('&nbsp;·&nbsp;');
  document.querySelector('#pBan span').textContent=P.bananas;
 }
 function render(){
