@@ -191,7 +191,7 @@ header.top h1{font-size:26px;flex:1}
 </div></header>
 
 <main id="app"></main>
-<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 70px">Version 5 · Dec 19 · music: Forest themed video game music (Angels2000)</p>
+<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 70px">Version 6 · Dec 19 · music: Forest themed video game music (Angels2000)</p>
 
 <div class="modal hide" id="modal"><div class="card" id="modalBody"></div></div>
 
@@ -361,7 +361,7 @@ function makeMusic(){const bpm=112,e=60/bpm/2,bars=8,o=buf(bars*8*e+0.01);
  for(let i=0;i<bars*8;i++){const at=i*e;if(mel[i])mar(at,N(mel[i]));if(i%2)shk(at);if(i%4===0)bass(at,N(roots[Math.floor(i/8)]));if(i%8===4)mar(at,N(roots[Math.floor(i/8)]+24),.12,.4)}
  return toWav(o)}
 const YT='V3FT-6GOt5s';
-const useYT=!(window.claude&&window.claude.use); // claude.ai pages can't embed YouTube; the standalone page can
+const useYT=!/(^|\.)claude\.(ai|site)$|claudeusercontent|anthropic/.test(location.hostname); // claude.ai pages can't embed YouTube; the standalone page can
 let ytBox=null,ytP=null,ytVol=70;
 if(useYT){try{const s0=document.createElement('script');s0.src='https://www.youtube.com/iframe_api';document.head.appendChild(s0)}catch(e){}}
 function ytNudgeCheck(){setTimeout(()=>{if(!ytBox||ytBox.classList.contains('hide'))return;let st=-1;try{st=ytP?.getPlayerState?.()}catch(e){}if(st!==1&&st!==3)ytBox.classList.add('nudge')},4000)}
