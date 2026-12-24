@@ -28,65 +28,14 @@ header.top h1{font-size:26px;flex:1}
 @media(max-width:520px){header.top{position:static}header.top h1{font-size:21px;flex:1 0 100%}}
 .pill{background:rgba(255,255,255,.12);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center}
 .wrap{max-width:900px;margin:auto;padding:16px}
-/* hero */
-.hero{background:linear-gradient(180deg,#14401f 0%,#2f7d3f 100%);color:#f2fbe9;position:relative;overflow:hidden}
-.hero .in{max-width:900px;margin:auto;padding:22px 16px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:center}
-.hero h2{font-size:clamp(32px,6vw,48px)}
-.hero p{margin:10px 0 16px;max-width:46ch;color:#d9efd0}
-.hero svg.scene{width:100%;height:auto;display:block}
-.bar{height:14px;background:rgba(0,0,0,.25);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ban);border-radius:99px;transition:width .5s}
-@media(max-width:640px){.hero .in{grid-template-columns:1fr}.hero svg.scene{max-height:200px}}
-/* map */
-.zone{border-radius:22px;padding:18px 16px 22px;margin:18px 0;color:#fff;position:relative;overflow:hidden}
-.zone h3{font-size:28px}
-.zone .sub{opacity:.9;font-size:14px;margin:4px 0 12px}
-.path{display:flex;flex-direction:column;gap:10px;position:relative;padding:6px 0}
-.path::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:6px dotted rgba(255,255,255,.35);transform:translateX(-50%)}
-.node{position:relative;align-self:center;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 16px 6px 6px;min-width:200px;max-width:92%;text-align:left}
-.node .dot{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;background:#fff;color:#1d5a2c;font-family:"Baloo 2"}
-.node.done .dot{background:var(--ban);color:#3a2a00}
-.node.cur{background:#fff;color:#173020;border-color:var(--ban);box-shadow:0 0 0 4px var(--ban)}
-.node.cur .dot{background:var(--coral);color:#fff}
-.node.lock{opacity:.55;cursor:not-allowed}
-.node small{display:block;opacity:.8;font-size:12px;line-height:1.2}
-.node b{display:block;line-height:1.2}
-.node .mk{position:absolute;right:-56px;top:50%;transform:translateY(-50%);width:54px;height:54px}
-.node.boss{border-style:dashed}
-.node.boss .dot{background:var(--coral);color:#fff}
-.node.boss.done .dot{background:var(--ban);color:#3a2a00}
-.l0{align-self:flex-start}.l2{align-self:flex-end}
-.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-/* jungle map extras */
-.zone{background-image:radial-gradient(circle at 15% 8%,rgba(255,255,255,.16),transparent 38%),radial-gradient(circle at 90% 60%,rgba(255,255,255,.08),transparent 40%),linear-gradient(180deg,transparent 65%,rgba(0,0,0,.2))}
-.zone>h3,.zone>.sub,.zone>.path{position:relative;z-index:2}
-.deco{position:absolute;inset:0;pointer-events:none;z-index:1}
-.deco .bt{position:absolute;width:110px;height:152px;opacity:.95;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
-.deco .bt.sway{animation:sway 5s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes sway{50%{transform:rotate(2.5deg)}}
-.deco .vine{position:absolute;top:-4px;width:40px;height:120px;transform-origin:50% 0;animation:swing 4s ease-in-out infinite}
-@keyframes swing{50%{transform:rotate(6deg)}}
-.deco .ff{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff6a8;box-shadow:0 0 10px 4px rgba(255,240,140,.7);animation:ff 6s ease-in-out infinite}
-@keyframes ff{0%,100%{transform:translate(0,0);opacity:.2}25%{transform:translate(18px,-22px);opacity:1}50%{transform:translate(-10px,-40px);opacity:.5}75%{transform:translate(-24px,-12px);opacity:1}}
-.deco .grass{position:absolute;left:0;right:0;bottom:0;height:46px}
-.path::before{display:none}
-.trail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
-.node{z-index:1;transition:transform .2s}
-.node:not(.lock):hover{transform:scale(1.05) rotate(-1.5deg)}
-.node .dot{box-shadow:0 3px 0 rgba(0,0,0,.18)}
-.node .mkw{position:absolute;right:-74px;top:50%;width:70px;height:70px;margin-top:-46px;animation:bounce 1.6s ease-in-out infinite;pointer-events:none}
-.node .mkw svg{width:70px;height:70px;position:static;transform:none}
-@keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-18px) rotate(-8deg)}50%{transform:translateY(0) scale(1.06,.92)}65%{transform:translateY(-8px) rotate(6deg)}80%{transform:translateY(0)}}
-.l2 .mkw{right:auto;left:-74px}
-@media(max-width:640px){.node .mkw{right:-8px;top:-30px;margin-top:0;width:54px;height:54px}.l2 .mkw{left:auto;right:-8px}.node .mkw svg{width:54px;height:54px}.node{padding-right:44px}.deco .bt{width:80px;height:110px;opacity:.6}}
-.flyer{position:fixed;z-index:40;width:80px;height:80px;pointer-events:none}
 .hmk{animation:hjump 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes hjump{0%,55%,100%{transform:translate(0,0)}65%{transform:translate(-14px,-34px) rotate(-12deg)}75%{transform:translate(0,0) scale(1.08,.9)}85%{transform:translate(12px,-20px) rotate(10deg)}95%{transform:translate(0,0)}}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-18px) rotate(-8deg)}50%{transform:translateY(0) scale(1.06,.92)}65%{transform:translateY(-8px) rotate(6deg)}80%{transform:translateY(0)}}
 .yt .ytn{display:none;position:absolute;left:0;right:0;bottom:0;background:var(--ban);color:#3a2a00;font:800 13px Nunito;text-align:center;padding:4px;pointer-events:none}
 .yt.nudge{outline:3px solid var(--ban)}.yt.nudge .ytn{display:block}
 .yt iframe{height:auto}
-@media(max-width:640px){.yt{width:150px;right:8px;bottom:8px}}
-@media(prefers-reduced-motion:reduce){.node .mkw,.hmk,.deco *{animation:none!important}}
+.bar{height:14px;background:rgba(0,0,0,.25);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ban);border-radius:99px;transition:width .5s}
 /* sentence building */
 .bld{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -103,13 +52,6 @@ header.top h1{font-size:26px;flex:1}
 .flash .ex em{display:block;font-style:normal;color:var(--soft)}
 body.ocean{--bg:light-dark(#e3f4fa,#0b1c2a);--ink:light-dark(#0f2b3d,#e4f3fa);--soft:light-dark(#46677a,#a3c1cf);
 --leaf:light-dark(#0f6f8f,#3aa5c6);--deep:light-dark(#0c4a68,#071521);--card:light-dark(#ffffff,#122c3e);--line:light-dark(#c3e0eb,#25485c)}
-.ocean .hero{background:linear-gradient(180deg,#0c4a68 0%,#0f7494 100%)}.ocean .hero p{color:#d3edf6}
-.ocean .node .dot{color:#0c4a68}.ocean .node.cur .dot,.ocean .node.boss .dot{color:#fff}.ocean .node.done .dot{color:#3a2a00}
-.sets{max-width:900px;margin:auto;padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.setb{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:3px solid var(--line);padding:8px 14px 8px 8px;line-height:1.2}
-.setb svg{width:58px;height:58px;flex:none}.setb b{font:800 18px/1.1 "Baloo 2",Nunito,sans-serif;display:block}.setb small{color:var(--soft);font-weight:700}
-.setb[aria-pressed=true]{border-color:var(--ban);box-shadow:0 4px 0 var(--banD)}
-@media(max-width:520px){.sets{gap:8px;padding:10px}.setb{padding:8px;gap:6px}.setb svg{width:40px;height:40px}.setb b{font-size:15px}}
 .play.sail{grid-template-columns:minmax(0,1fr)}
 .sea{height:180px;border-radius:22px;position:relative;overflow:hidden;background:linear-gradient(180deg,#8fd6f0 0%,#d9f3fb 58%,#1b8fb3 58%,#0c5a7a 100%)}
 .sea .sun{position:absolute;left:44%;top:16px;width:40px;height:40px;border-radius:50%;background:#ffe27a;box-shadow:0 0 26px 8px rgba(255,226,122,.6)}
@@ -125,12 +67,6 @@ body.ocean{--bg:light-dark(#e3f4fa,#0b1c2a);--ink:light-dark(#0f2b3d,#e4f3fa);--
 .sea .deep{position:absolute;left:0;right:0;bottom:0;height:19px;background:#127a9c}
 .sea .pct{position:absolute;left:10px;top:10px;color:#fff;font-weight:800;font-size:13px;background:rgba(6,45,64,.65);border-radius:99px;padding:2px 10px}
 @media(max-width:640px){.sea{height:138px}.sea .bt2{width:88px;height:88px}.sea .isl{width:108px;height:100px}}
-.deco .sw{position:absolute}
-.deco .sw.fl{animation:swim 9s ease-in-out infinite}
-@keyframes swim{0%,100%{transform:translate(0,0)}50%{transform:translate(34px,-8px)}}
-.deco .bub{position:absolute;width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.55);animation:bub 7s ease-in infinite}
-@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-160px);opacity:0}}
-.deco .wv{opacity:.35}.deco .wv.a{bottom:16px}.deco .wv.b{bottom:0}
 .ocean .hmk{animation:bob 3s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.hmk,.sea *,.wv{animation:none!important}}
 /* play */
@@ -204,8 +140,82 @@ body.ocean{--bg:light-dark(#e3f4fa,#0b1c2a);--ink:light-dark(#0f2b3d,#e4f3fa);--
 .yt{position:fixed;right:12px;bottom:12px;z-index:25;width:220px;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 .yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 .yt button{position:absolute;top:4px;right:4px;min-height:28px;min-width:28px;padding:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-weight:800}
+@media(max-width:640px){.yt{width:150px;right:8px;bottom:8px}}
 .yt.mini{width:64px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* tabs and pages */
+.pill .tx{margin-left:2px}.pill.off{opacity:.6}
+@media(max-width:760px){.pill .tx,#pWords{display:none}}
+#tabs{background:var(--card);border-bottom:2px solid var(--line);display:flex;justify-content:center;gap:4px;padding:6px 10px}
+#tabs button{position:relative;display:flex;align-items:center;gap:7px;background:transparent;font-weight:800;color:var(--soft);padding:8px 16px;border-radius:12px}
+#tabs button:hover{background:var(--bg)}
+#tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#tabs [aria-current]{background:var(--ban)!important;color:#3a2a00}
+#tabs i{font:800 11px Nunito,sans-serif;background:#c93a22;color:#fff;border-radius:99px;padding:1px 6px}
+.playing #tabs{display:none}
+@media(max-width:640px){#tabs{position:fixed;left:0;right:0;bottom:0;z-index:24;border:0;border-top:2px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0}
+ #tabs button{flex:1;flex-direction:column;gap:1px;font-size:12px;padding:5px 2px}#tabs i{position:absolute;top:2px;right:10%}
+ body{padding-bottom:64px}.yt{bottom:76px!important}.playing .yt{bottom:8px!important}}
+.pg{font-size:32px;margin:6px 0 14px}
+/* map */
+.mapw{max-width:932px;margin:auto;padding:12px 16px}
+@media(max-width:640px){.mapw{padding:8px}}
+.areas{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.areas button{flex:none;min-height:40px;padding:6px 14px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:14px;border-radius:99px}
+.areas [aria-pressed=true]{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.areas.sm button{font-size:13px;padding:4px 12px}
+.frame{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 6px 0 var(--line)}
+.fromR{animation:fromR .35s ease-out}.fromL{animation:fromL .35s ease-out}
+@keyframes fromR{from{transform:translateX(60%);opacity:0}}@keyframes fromL{from{transform:translateX(-60%);opacity:0}}
+.scene2{position:relative;overflow:hidden}
+.sign{position:absolute;left:12px;top:10px;z-index:4;background:#8a5a32;color:#fff;border:3px solid #6b4220;border-radius:12px;padding:5px 14px;line-height:1.2;pointer-events:none;max-width:75%}
+.sign b{display:block;font:800 20px/1.1 "Baloo 2",Nunito,sans-serif}.sign small{font-weight:700}
+.decor{position:absolute;inset:0;pointer-events:none}.decor .it{position:absolute;overflow:visible}
+.decor .fl{animation:swim 9s ease-in-out infinite}.decor .sway{animation:sway 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{50%{transform:rotate(2.5deg)}}@keyframes swim{50%{transform:translate(26px,-6px)}}
+.decor .ff{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff6a8;box-shadow:0 0 10px 4px rgba(255,240,140,.7);animation:ff 6s ease-in-out infinite}
+@keyframes ff{0%,100%{transform:translate(0,0);opacity:.2}25%{transform:translate(18px,-22px);opacity:1}50%{transform:translate(-10px,-40px);opacity:.5}75%{transform:translate(-24px,-12px);opacity:1}}
+.decor .wv{opacity:.4}.decor .wv.a{bottom:14px}.decor .wv.b{bottom:0}
+.way{position:absolute;inset:0}.seg{stroke:rgba(90,60,20,.4);stroke-width:5;stroke-dasharray:1 14}.seg.on{stroke:#e08a00;stroke-width:7;stroke-dasharray:none}
+.ocean .seg{stroke:rgba(255,255,255,.6)}.ocean .seg.on{stroke:#ffd23f}
+.stop{position:absolute;width:72px;height:72px;margin:-36px 0 0 -36px;padding:0;background:none;display:grid;place-items:center;z-index:2}
+.disc{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1d5a2c;font:800 24px "Baloo 2",Nunito,sans-serif;border:4px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .15s}
+.stop:hover .disc{transform:scale(1.1)}
+.stop.done .disc{background:var(--ban);color:#3a2a00}.stop.cur .disc{background:var(--coral);color:#fff;animation:glow 1.6s infinite}
+.stop.lock .disc{background:#c9d2cc;border-color:#e6ebe8;font-size:18px}.stop.boss .disc{border-radius:18px}
+@keyframes glow{0%{outline:0 solid rgba(255,255,255,.8)}100%{outline:16px solid rgba(255,255,255,0)}}
+.stop .nm,.stop .stars{position:absolute;top:66px;white-space:nowrap;font:800 12px Nunito,sans-serif;background:rgba(10,30,20,.62);color:#fff;border-radius:99px;padding:1px 9px}
+.stars i{font-style:normal;color:rgba(255,255,255,.35)}.stars i.on{color:#ffd23f}
+.stars.big{font-size:40px;line-height:1}.stars.big i{color:var(--line)}.stars.big i.on{color:#f0ad00}
+.goal{position:absolute;width:110px;margin:-66px 0 0 -55px;text-align:center;z-index:1;pointer-events:none}.goal svg{width:104px;height:94px;display:block;margin:auto}
+.goal b{font-size:12px;background:var(--ban);color:#3a2a00;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.hero2{position:absolute;left:0;top:0;width:0;height:0;z-index:3;pointer-events:none}
+.hero2 .body{position:absolute;left:-39px;bottom:10px;transform-origin:50% 100%;animation:idle 2.2s ease-in-out infinite;filter:drop-shadow(0 5px 3px rgba(0,0,0,.3))}
+.ocean .hero2 .body{left:-44px}.hero2 .body svg{display:block}.hero2.left .body svg{transform:scaleX(-1)}
+.hero2.walk .body{animation:step .36s ease-in-out infinite}.ocean .hero2.walk .body{animation:rock .9s ease-in-out infinite}
+@keyframes idle{50%{transform:translateY(-5px) scale(1.02,.98)}}
+@keyframes step{0%,100%{transform:translateY(0) rotate(-8deg) scale(1.05,.95)}50%{transform:translateY(-20px) rotate(8deg)}}
+@keyframes rock{0%,100%{transform:rotate(-7deg)}50%{transform:translateY(-6px) rotate(7deg)}}
+.arrow{position:absolute;top:50%;margin-top:-24px;width:40px;height:48px;padding:0;background:rgba(255,255,255,.88);color:#173020;font:800 30px/1 "Baloo 2",sans-serif;z-index:4;border-radius:14px}
+.arrow.l{left:6px}.arrow.r{right:6px}@media(max-width:640px){.arrow{top:10px;margin:0}.arrow.l{left:auto;right:52px}}
+.dock{display:flex;align-items:center;gap:14px;justify-content:space-between;background:var(--card);border-radius:20px;padding:12px 16px;margin-top:16px}
+.dock b{display:block}.dock small{color:var(--soft);font-weight:600}.dock .btn{flex:none;font-size:18px}
+.toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);background:#173020;color:#fff;font-weight:800;border-radius:99px;padding:10px 20px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.stc{text-align:center}.stc h3{font-size:26px;margin-top:6px}.stc p{margin:6px 0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.chips span{background:var(--bg);border-radius:99px;padding:3px 12px;font-weight:700;font-size:14px}
+/* worlds, words, practice, progress */
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:16px}.world{border-radius:24px;overflow:hidden;color:#fff;background:linear-gradient(180deg,#14401f,#2f7d3f)}.world.w1{background:linear-gradient(180deg,#0c4a68,#0f6a8a)}
+.world .scene{width:100%;height:auto;display:block}.world .in{padding:14px 18px 20px}.world h2{font-size:28px}.world p{margin:6px 0 12px}.world small{display:block;margin:4px 0 12px;font-weight:700}
+.pracs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.prac{display:flex;flex-direction:column;align-items:flex-start}.prac .ic{font-size:36px;line-height:1.2}.prac h3{font-size:22px}.prac p{color:var(--soft);flex:1;margin:8px 0 14px}
+.btn:disabled{opacity:.45;cursor:default}
+@media(max-width:640px){.worlds,.pracs{grid-template-columns:1fr}.world .scene{max-height:190px}}
+.find{width:100%;font:600 16px Nunito,sans-serif;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;margin-bottom:12px}
+.cnt{color:var(--soft);font-weight:700;margin:0 0 8px}.book{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.book li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px}
+.st{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:14px}.st.ok{background:#247a43;border-color:#247a43;color:#fff}.st.weak{background:#c93a22;border-color:#c93a22;color:#fff}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.tot div{background:var(--card);border-radius:18px;padding:14px;text-align:center;color:var(--soft);font-weight:700}.tot b{display:block;font:800 34px/1.1 "Baloo 2",Nunito,sans-serif;color:var(--ink)}.tot small{font-size:16px}
+.zr{display:grid;grid-template-columns:1fr auto;gap:4px 12px}.zr .prog{grid-column:1/-1;margin-bottom:12px}
+@media(prefers-reduced-motion:reduce){.scene2 *,.frame{animation:none!important}}
 </style>
 </head>
 <body>
@@ -230,6 +240,12 @@ body.ocean{--bg:light-dark(#e3f4fa,#0b1c2a);--ink:light-dark(#0f2b3d,#e4f3fa);--
   <path d="M0 172Q18 144 70 146T150 142Q190 148 200 172Z" fill="#e3bd66"/>
   <use href="#bunch" x="78" y="118" width="46" height="46"/>
  </symbol>
+ <symbol id="bush" viewBox="0 0 100 70"><path d="M10 66a18 18 0 0 1 4-34 24 24 0 0 1 40-16 20 20 0 0 1 30 18 17 17 0 0 1 6 32Z" fill="currentColor"/><path d="M26 44q8-10 16 0M52 34q8-10 16 0M58 54q8-10 16 0" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="rock" viewBox="0 0 100 70"><path d="M6 64L20 26 44 8 72 16 94 64Z" fill="#8f9a96"/><path d="M44 8L50 36 94 64 72 16Z" fill="#76827e"/><path d="M20 26L50 36 44 8Z" fill="#b1bab6"/></symbol>
+ <symbol id="flower" viewBox="0 0 60 60"><g fill="currentColor"><circle cx="30" cy="15" r="11"/><circle cx="45" cy="27" r="11"/><circle cx="39" cy="44" r="11"/><circle cx="21" cy="44" r="11"/><circle cx="15" cy="27" r="11"/></g><circle cx="30" cy="31" r="8" fill="#a35a00"/></symbol>
+ <symbol id="bamboo" viewBox="0 0 90 120"><g stroke-linecap="round" fill="none"><path d="M22 118V18M46 118V6M68 118V26" stroke="#4e9a3a" stroke-width="11"/><path d="M16 42h12M16 70h12M16 98h12M40 32h12M40 62h12M40 92h12M62 50h12M62 78h12M62 104h12" stroke="#2f6b25" stroke-width="4"/></g><path d="M22 20Q4 14 0 30 14 34 22 20ZM46 34Q66 22 76 36 60 46 46 34ZM68 54Q88 46 90 62 76 66 68 54ZM46 64Q28 54 26 72 40 76 46 64Z" fill="#6cbf4b"/></symbol>
+ <symbol id="falls" viewBox="0 0 100 120"><path d="M6 112L14 22 34 8H70L88 24 96 112Z" fill="#7f8b88"/><path d="M34 12H68L74 100H28Z" fill="#8fdcf5"/><path d="M42 14L38 98M52 14V98M61 14L65 98" stroke="#fff" stroke-width="4" stroke-linecap="round"/><ellipse cx="51" cy="106" rx="42" ry="12" fill="#5cc1e2"/><ellipse cx="51" cy="102" rx="26" ry="6" fill="#e9fbff"/></symbol>
+ <symbol id="peak" viewBox="0 0 120 100"><path d="M4 96L46 14 66 48 80 30 116 96Z" fill="#8c6a4a"/><path d="M46 14L66 48 60 96H116L80 30 66 48Z" fill="#75563a"/><path d="M46 14L31 43 40 39 47 48 54 38 60 38Z" fill="#fff"/></symbol>
  <symbol id="fish" viewBox="0 0 80 50"><path d="M4 8L24 25L4 42Q0 25 4 8Z" fill="currentColor"/><ellipse cx="46" cy="25" rx="28" ry="17" fill="currentColor"/><path d="M40 10Q34 25 40 40M52 9Q46 25 52 41" stroke="rgba(255,255,255,.65)" stroke-width="4" fill="none"/><circle cx="62" cy="21" r="4" fill="#fff"/><circle cx="63" cy="21" r="2" fill="#123"/></symbol>
  <symbol id="coral" viewBox="0 0 80 90"><path d="M40 90V46M40 66Q18 62 18 34M40 56Q62 52 62 24M40 46Q40 26 34 12M18 46Q8 42 6 30M62 38Q72 34 74 22" stroke="currentColor" stroke-width="9" stroke-linecap="round" fill="none"/></symbol>
  <symbol id="cloud" viewBox="0 0 120 64"><path d="M26 58a20 20 0 0 1 2-40 28 28 0 0 1 52-4 22 22 0 0 1 14 44Z" fill="currentColor"/></symbol>
@@ -257,9 +273,10 @@ body.ocean{--bg:light-dark(#e3f4fa,#0b1c2a);--ink:light-dark(#0f2b3d,#e4f3fa);--
  <span class="pill" id="pWords">0 / 336 từ</span>
  <span class="pill" id="pBan"><svg width="18" height="18"><use href="#banana"/></svg><span>0</span></span>
 </div></header>
+<nav id="tabs" aria-label="Pages"></nav>
 
 <main id="app"></main>
-<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 70px">Version 10 · Dec 24 · music: Ratatouille ambient music</p>
+<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 70px">Version 11 · Dec 24 · music: Ratatouille ambient music</p>
 
 <div class="modal hide" id="modal"><div class="card" id="modalBody"></div></div>
 
@@ -460,7 +477,7 @@ function ytMusic(on){
   const API=window.YT;
   if(API&&API.Player){ytP=new API.Player('ytp',{videoId:YT,width:'100%',playerVars:{autoplay:1,loop:1,playlist:YT,controls:1,playsinline:1,rel:0},
     events:{onReady:e=>{try{e.target.unMute();e.target.setVolume(ytVol);e.target.playVideo()}catch(_){}},
-            onStateChange:e=>{if(ytBox&&e.data===1)ytBox.classList.remove('nudge')}}});ytNudgeCheck()}
+            onStateChange:e=>{if(ytBox&&e.data===1){ytBox.classList.remove('nudge');if(innerWidth<=640&&!ytBox.dataset.min){ytBox.dataset.min=1;ytBox.classList.add('mini')}}}}});ytNudgeCheck()}
   else ytBox.querySelector('#ytp').outerHTML=`<iframe src="https://www.youtube.com/embed/${YT}?autoplay=1&loop=1&playlist=${YT}&controls=1&playsinline=1" title="Music" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
  }
  else if(ytBox){try{ytP?.pauseVideo?.()}catch(e){}ytBox.classList.add('hide')}}
@@ -499,85 +516,227 @@ function distract(x,field){
  return out;
 }
 
-/* ---------- map screen ---------- */
+/* ---------- pages ---------- */
+const TABS=['map','worlds','words','practice','me'];
+let TAB=TABS.includes(location.hash.slice(1))?location.hash.slice(1):'map';
+let VZ=null;      // zone shown on the map (null = where the monkey is)
+let trip=0;       // changes whenever the monkey's walk must stop
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tabName=t=>({map:L('Bản đồ','Map','Carte'),worlds:L('Thế giới','Worlds','Mondes'),words:L('Từ vựng','Words','Mots'),practice:L('Luyện tập','Practice','S’exercer'),me:L('Tiến độ','Progress','Progrès')})[t];
+const ICON={map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',worlds:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',words:'<path d="M4 4h11a3 3 0 0 1 3 3v14H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/>',practice:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13 7l4 4"/>',me:'<path d="M5 21V12M12 21V4M19 21V9"/>'};
+function setTab(t){TAB=t;VZ=null;closeModal();try{history.pushState(null,'','#'+t)}catch(e){}SFX.flip();render()}
+addEventListener('popstate',()=>{const t=location.hash.slice(1);TAB=TABS.includes(t)?t:'map';VZ=null;closeModal();render()});
 function header(){
  const m=mastered();document.getElementById('pWords').textContent=m+' / '+SETW[SET].length+L(' từ',' words',' mots');
- document.getElementById('mus').textContent=MUSIC?L('Nhạc: bật','Music on','Musique : oui'):L('Nhạc: tắt','Music off','Musique : non');
- document.getElementById('snd').textContent=SOUND?L('Âm thanh: bật','Sound on','Son : oui'):L('Âm thanh: tắt','Sound off','Son : non');
- document.body.classList.toggle('ocean',sea());
+ const b=(id,ic,on,txt)=>{const e=document.getElementById(id);e.innerHTML=`<span aria-hidden="true">${ic}</span><span class="tx">${txt}</span>`;e.setAttribute('aria-label',txt);e.classList.toggle('off',!on)};
+ b('mus','♫',MUSIC,MUSIC?L('Nhạc: bật','Music on','Musique : oui'):L('Nhạc: tắt','Music off','Musique : non'));
+ b('snd',SOUND?'🔊':'🔇',SOUND,SOUND?L('Âm thanh: bật','Sound on','Son : oui'):L('Âm thanh: tắt','Sound off','Son : non'));
+ document.body.classList.toggle('ocean',sea());document.body.classList.toggle('playing',!!S);
  document.getElementById('h1').textContent=sea()?L('Khỉ con ra đảo chuối','Monkey to Banana Island','Le singe et l’île aux bananes'):L('Khỉ con đi tìm chuối','Monkey and the banana','Le singe et la banane');
  document.getElementById('lang').innerHTML=['en','fr','vi'].map(l=>l===LANG?`<b>${l.toUpperCase()}</b>`:l.toUpperCase()).join('&nbsp;·&nbsp;');
  document.querySelector('#pBan span').textContent=P.bananas;
+ const tb=document.getElementById('tabs'),wk=weakIds().length;
+ tb.innerHTML=TABS.map(t=>`<button type="button" data-t="${t}" ${t===TAB?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t]}</svg><span>${tabName(t)}</span>${t==='practice'&&wk?`<i>${wk}</i>`:''}</button>`).join('');
+ tb.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>setTab(x.dataset.t)));
 }
-function render(){
- S=null; header(); window.scrollTo?.(0,0);
- const cur=unlocked(); const m=mastered(); const N=SETW[SET].length,pct=Math.round(m/N*100);
- const curSt=cur?byKey[cur]:null; const z=curSt?ZONES.find(q=>q.id===curSt.zone):null;
- const weak=weakIds();
- app.innerHTML=`${setsHtml()}
- <section class="hero"><div class="in">
-  <div>
-   <h2>${sea()?(cur?L(`Khỉ con đang ở ${z.av}`,`The monkey is ${z.ae}`,`Le singe est ${z.af}`):L('Khỉ con đã tới đảo chuối!','The monkey reached Banana Island!','Le singe a atteint l’île aux bananes !')):cur?L(`Khỉ con đang ở ${esc(z.name)}`,`The monkey is at the ${esc(z.name)}`,`Le singe est à la ${esc(z.name)}`):L('Khỉ con đã tới buồng chuối!','The monkey reached the bananas!','Le singe a atteint les bananes !')}</h2>
-   <p>${cur?L(`Vượt qua từng chặng để học hết ${N} từ TCF. Trả lời sai thì từ đó sẽ quay lại cho tới khi bạn nhớ. Cuối mỗi cấp độ có một bài kiểm tra lớn.`,`Clear each stage to learn all ${N} TCF words. Miss a word and it keeps coming back until you remember it. Each level ends with a big test.`,`Termine chaque étape pour apprendre les ${N} mots du TCF. Un mot raté revient jusqu’à ce que tu le retiennes. Chaque niveau se termine par un grand test.`):L('Bạn đã thuộc toàn bộ từ vựng. Vẫn có thể chơi lại bất kỳ chặng nào để ôn.','You know every word. You can replay any stage to review.','Tu connais tous les mots. Tu peux rejouer n’importe quelle étape pour réviser.')}</p>
-   <div class="bar" aria-label="Progress"><i style="width:${pct}%"></i></div>
-   <div style="margin:6px 0 14px;font-weight:700;font-size:14px">${m} / ${N} ${L('từ đã thuộc','words learned','mots appris')} · ${pct}%</div>
-   <div class="tools">
-    ${cur?`<button class="btn" id="go">${sea()&&!curSt.boss?esc(z.name)+L(': chặng ',': stage ',' : étape ')+curSt.n:curSt.boss?L('Làm bài kiểm tra ','Take the level test ','Passer le test de niveau ')+esc(z.label):L('Chơi tiếp: chặng ','Continue: stage ','Continuer : étape ')+esc(z.label)+' · '+curSt.n}</button>`:''}
-    ${weak.length?`<button class="ghost" id="weak" style="color:#fff;border-color:rgba(255,255,255,.5)">${L(`Ôn ${weak.length} từ hay sai`,`Review ${weak.length} tricky words`,`Réviser ${weak.length} mots difficiles`)}</button>`:''}
-   </div>
+function render(){S=null;trip++;header();window.scrollTo?.(0,0);({map:mapPage,worlds:worldsPage,words:wordsPage,practice:practicePage,me:mePage})[TAB]();snap()}
+function chooseSet(s){SET=s;VZ=null;try{localStorage.setItem('khi-set',SET)}catch(e){}}
+
+/* ---------- map page: one area per screen ---------- */
+const zoneById=id=>ZONES.find(z=>z.id===id);
+const stopsOf=z=>[...z.stages,z.boss];
+const lastZone=z=>{const a=setZ();return a[a.length-1]===z};
+/* the stop where the monkey stands: the last one it walked to, else the stage to play next */
+function monkeyKey(){const k=P.at&&P.at[SET];if(k&&byKey[k]&&zoneById(byKey[k].zone).set===SET&&isOpen(k))return k;return unlocked()||setS()[setS().length-1].key}
+function stand(key){(P.at=P.at||{})[SET]=key;save()}
+const stars=key=>(P.stars&&P.stars[key])||0;
+const starHtml=n=>[1,2,3].map(i=>`<i class="${i<=n?'on':''}">★</i>`).join('');
+/* stops wind from the bottom left up to the top; the last area ends at the bananas */
+function layout(z,w){
+ const n=stopsOf(z).length+(lastZone(z)?1:0),per=w<560?3:w<760?4:n===6?6:5,rows=Math.ceil(n/per);
+ const top=w<560?128:104,bot=62,rh=w<560?112:122,H=Math.max(w<560?390:430,top+bot+(rows-1)*rh),gap=rows>1?(H-top-bot)/(rows-1):0,mx=w<560?52:92;
+ const pts=[];
+ for(let i=0;i<n;i++){const r=Math.floor(i/per),c=i%per,k=r%2?per-1-c:c,inRow=rows===1?n:per;
+  const x=mx+(inRow>1?k*(w-2*mx)/(inRow-1):0);
+  const y=rows===1?H*.58+(i%2?-74:62):H-bot-r*gap+(k%2?-20:12);
+  pts.push([x,Math.max(top-14,y)])}
+ return {w,H,pts};
+}
+function segPath(pts,i){const g=j=>pts[Math.max(0,Math.min(pts.length-1,j))],a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);
+ return `M${b[0]} ${b[1]} C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(d[0]-b[0])/6} ${c[1]-(d[1]-b[1])/6} ${c[0]} ${c[1]}`}
+const LOOK={A:{bg:'#8fce74,#5aa650',tr:'#f0dca4',it:[['btree',96],['bush',58],['flower',30],['bush',46],['rock',44]]},
+ B1:{bg:'#86cda4,#33906f',tr:'#ecdcae',it:[['bamboo',104],['bamboo',86],['bush',50],['rock',42]]},
+ B2:{bg:'#3f8a63,#174a35',tr:'#d8c48c',it:[['btree',112],['bush',64],['btree',88],['flower',30]],ff:1},
+ C1:{bg:'#6fb5b0,#23636f',tr:'#e6dcc0',it:[['rock',66],['falls',112],['rock',46],['bush',50],['btree',84]]},
+ C2:{bg:'#f0b968,#8a5a2c',tr:'#fbe7b4',it:[['peak',118],['rock',56],['btree',88],['peak',90]]},
+ OA:{bg:'#49b3d3,#17708f',tr:'#ffffff',it:[['isle',104],['fish',44],['cloud',74],['fish',38]]},
+ OB:{bg:'#2fb0b0,#0d6b74',tr:'#ffffff',it:[['coral',74],['fish',44],['coral',58],['fish',38]]},
+ OC:{bg:'#55709f,#25385a',tr:'#e5ecf8',it:[['cloud',96],['fin',52],['bolt',50],['cloud',78]]},
+ OD:{bg:'#2fb79f,#0b7566',tr:'#ffffff',it:[['fish',46],['coral',62],['fish',38],['cloud',70]]}};
+const TINT={bush:['#2f8a46','#3f9a52'],fish:['#ffb24d','#ff8a73','#ffe27a'],coral:['#ff8a73','#f49ac1','#ffc36b'],cloud:['rgba(255,255,255,.6)'],fin:['#1a2740'],flower:['#ff8ab5','#ffd23f','#fff']};
+/* scatter scenery where it does not touch the trail */
+function scenery(z,g){
+ let s=[...z.id].reduce((a,c)=>a*31+c.charCodeAt(0),7);const rn=()=>(s=(s*16807+11)%2147483647)/2147483647;
+ const way=[];g.pts.forEach((p,i)=>{way.push(p);if(i){const q=g.pts[i-1];for(let k=1;k<6;k++)way.push([q[0]+(p[0]-q[0])*k/6,q[1]+(p[1]-q[1])*k/6])}});
+ const out=[],it=LOOK[z.id].it;
+ for(let t=0;t<900&&out.length<(g.w<560?9:16);t++){const [id,sz]=it[out.length%it.length],x=rn()*g.w,y=62+rn()*(g.H-70);
+  if(t>400&&t%2)continue;
+  if(way.some(p=>Math.abs(p[0]-x)<sz*.42+36&&Math.abs(p[1]-y)<sz*.42+40))continue;
+  if(out.some(o=>Math.hypot(o.x-x,o.y-y)<(o.sz+sz)*.52))continue;
+  out.push({id,sz,x,y,c:(TINT[id]||['#fff'])[Math.floor(rn()*(TINT[id]||[1]).length)],d:rn()})}
+ return out.sort((a,b)=>a.y-b.y).map(o=>`<svg class="it ${/fish|fin|cloud/.test(o.id)?'fl':/tree|bamboo|coral/.test(o.id)?'sway':''}" viewBox="0 0 100 100" style="left:${o.x-o.sz/2}px;top:${o.y-o.sz/2}px;width:${o.sz}px;height:${o.sz}px;color:${o.c};animation-delay:-${(o.d*6).toFixed(1)}s"><use href="#${o.id}"/></svg>`).join('');
+}
+function sceneHtml(z,w){
+ const g=layout(z,w),k=LOOK[z.id],cur=unlocked(),goal=lastZone(z)?g.pts[g.pts.length-1]:null;
+ const segs=g.pts.slice(1).map((_,i)=>segPath(g.pts,i)),st=stopsOf(z);
+ const walked=i=>st[i+1]?isOpen(st[i+1].key):!cur;
+ const stops=st.map((s,i)=>{const [x,y]=g.pts[i],c=P.done[s.key]?'done':s.key===cur?'cur':isOpen(s.key)?'':'lock';
+  const nm=s.boss?L('Kiểm tra','Level test','Test'):L('Chặng ','Stage ','Étape ')+s.n;
+  return `<button type="button" class="stop ${c} ${s.boss?'boss':''}" data-k="${s.key}" style="left:${x}px;top:${y}px" aria-label="${nm}${c==='lock'?L(', chưa mở',', locked',', verrouillée'):''}"><span class="disc">${c==='lock'?'🔒':s.boss?'🏁':s.n}</span>${P.done[s.key]?`<span class="stars">${starHtml(stars(s.key)||1)}</span>`:`<span class="nm">${nm}</span>`}</button>`}).join('');
+ const html=`<div class="scene2" id="scene" data-z="${z.id}" style="height:${g.H}px;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.28),transparent 40%),linear-gradient(180deg,${k.bg})">
+  <div class="decor" aria-hidden="true">${scenery(z,g)}${k.ff?[0,1,2,3,4,5].map(i=>`<i class="ff" style="left:${8+i*16}%;top:${20+(i*37)%65}%;animation-delay:-${i}s"></i>`).join(''):''}${sea()?'<div class="wv a"></div><div class="wv b"></div>':''}</div>
+  <svg class="way" width="${w}" height="${g.H}" aria-hidden="true">${sea()?'':`<path d="${segs.join(' ')}" fill="none" stroke="rgba(60,35,10,.22)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="${segs.join(' ')}" fill="none" stroke="${k.tr}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>`}
+   ${segs.map((d,i)=>`<path class="seg ${walked(i)?'on':''}" data-i="${i}" d="${d}" fill="none" stroke-linecap="round"/>`).join('')}</svg>
+  ${goal?`<div class="goal" style="left:${goal[0]}px;top:${goal[1]}px"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${sea()?'isle':'bunch'}"/></svg><b>${sea()?L('Đảo chuối','Banana Island','L’île aux bananes'):L('Chuối vàng','Golden bananas','Bananes dorées')}</b></div>`:''}
+  ${stops}<div class="hero2 hide" id="mk"><div class="body">${mk(sea()?88:78)}</div></div></div>`;
+ return {html,g};
+}
+let GEO=null;
+function mapPage(slide){
+ const here=byKey[monkeyKey()],zs=setZ(),z=zoneById(VZ)||zoneById(here.zone),i=zs.indexOf(z),cur=unlocked(),cs=cur&&byKey[cur],cz=cs&&zoneById(cs.zone);
+ const w=Math.min(900,innerWidth>640?document.documentElement.clientWidth-32:document.documentElement.clientWidth-16),sc=sceneHtml(z,w);GEO=sc.g;
+ const learned=z.ids.filter(id=>P.w[id]?.m).length,open=isOpen(z.stages[0].key);
+ app.innerHTML=`<div class="mapw">
+  <div class="areas" role="group" aria-label="${L('Các khu vực','Areas','Zones')}">${zs.map(q=>`<button type="button" data-z="${q.id}" aria-pressed="${q===z}">${P.done[q.boss.key]?'✓ ':isOpen(q.stages[0].key)?'':'🔒 '}${esc(q.label)}</button>`).join('')}</div>
+  <div class="frame ${slide||''}">
+   <div class="sign"><b>${esc(z.name)}</b><small>${esc(z.label)} · ${learned}/${z.ids.length} ${L('từ đã thuộc','words learned','mots appris')}</small></div>${sc.html}
+   ${i?`<button type="button" class="arrow l" data-z="${zs[i-1].id}" aria-label="${L('Khu trước','Previous area','Zone précédente')}">‹</button>`:''}${i<zs.length-1?`<button type="button" class="arrow r" data-z="${zs[i+1].id}" aria-label="${L('Khu sau','Next area','Zone suivante')}">›</button>`:''}
   </div>
-  <div id="hm" style="cursor:pointer" title="Ooh ooh!">${sea()?seaScene(pct):heroScene(pct)}</div>
- </div></section>
- <div class="wrap">
-  ${setZ().map(zz=>zoneHtml(zz,cur)).join('')}
+  <div class="dock"><div>${cur?`<b>${L('Tiếp theo','Next','Ensuite')}: ${esc(cz.name)} · ${cs.boss?L('kiểm tra','level test','test de niveau'):L('chặng ','stage ','étape ')+cs.n}</b><small>${open?L('Bấm vào một chặng để khỉ con đi tới đó.','Tap a stop and the monkey goes there.','Touche une étape et le singe y va.'):L('Khu này mở khi bạn qua khu trước.','This area opens when you pass the one before it.','Cette zone s’ouvre quand tu réussis la précédente.')}</small>`:`<b>${L('Khỉ con đã có chuối!','The monkey got the bananas!','Le singe a ses bananes !')}</b><small>${L('Chơi lại chặng nào cũng được để lấy đủ 3 sao.','Replay any stage to collect all 3 stars.','Rejoue une étape pour avoir les 3 étoiles.')}</small>`}</div>
+   ${cur?`<button type="button" class="btn" id="go">${L('Đi thôi!','Let’s go!','C’est parti !')}</button>`:''}</div></div>`;
+ const show=id=>{const j=zs.findIndex(q=>q.id===id);if(j<0||zs[j]===z)return;trip++;VZ=id;SFX.flip();mapPage(j>i?'fromR':'fromL')};
+ app.querySelectorAll('.areas button,.arrow').forEach(b=>b.addEventListener('click',()=>show(b.dataset.z)));
+ app.querySelectorAll('.stop').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;
+  if(isOpen(k))return travel(k,()=>stageCard(k));
+  b.animate([{translate:'0'},{translate:'-7px'},{translate:'7px'},{translate:'0'}],{duration:260});SFX.click();
+  say(L('Hãy qua các chặng trước đã!','Clear the stops before this one first!','Termine d’abord les étapes précédentes !'))}));
+ app.querySelector('#go')?.addEventListener('click',()=>travel(cur,()=>start(cur)));
+ app.querySelector('.areas [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'});
+ const sw=app.querySelector('.frame');let x0=null,y0=0;
+ sw.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ sw.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)){const q=zs[i+(dx<0?1:-1)];if(q)show(q.id)}},{passive:true});
+ const k=monkeyKey();
+ if(byKey[k].zone===z.id)placeMonkey(...(P.home?.[SET]&&!cur&&lastZone(z)?GEO.pts[GEO.pts.length-1]:GEO.pts[stopsOf(z).findIndex(s=>s.key===k)]));
+}
+function say(t){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function placeMonkey(x,y,dir){const m=document.getElementById('mk');if(!m)return null;m.classList.remove('hide');m.style.transform=`translate(${x}px,${y}px)`;if(dir)m.classList.toggle('left',dir<0);return m}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* follow the trail one stop at a time; resolves false if the player went elsewhere */
+function walkSeg(el,back,ms,id){return new Promise(res=>{const len=el.getTotalLength(),t0=performance.now();let px=null;
+ const step=now=>{if(id!==trip||!el.isConnected)return res(false);
+  const t=Math.min(1,Math.max(0,(now-t0)/ms)),p=el.getPointAtLength(len*(back?1-t:t));placeMonkey(p.x,p.y,px===null||Math.abs(p.x-px)<.3?0:p.x-px);px=p.x;
+  if(t<1)requestAnimationFrame(step);else res(true)};requestAnimationFrame(step)})}
+function glide(a,b,ms,id){return new Promise(res=>{const t0=performance.now();const step=now=>{if(id!==trip||!document.getElementById('mk'))return res(false);const t=Math.min(1,Math.max(0,(now-t0)/ms));placeMonkey(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,b[0]-a[0]);if(t<1)requestAnimationFrame(step);else res(true)};requestAnimationFrame(step)})}
+async function walkIdx(a,b,id){
+ const n=Math.abs(b-a);if(!n)return true;const ms=Math.max(170,Math.min(850,3000/n)),d=b>a?1:-1;
+ document.getElementById('mk').classList.add('walk');
+ for(let i=a;i!==b;i+=d){const el=app.querySelector(`.seg[data-i="${d>0?i:i-1}"]`);if(!el||!await walkSeg(el,d<0,ms,id))return false;play('flip',null,.3)}
+ document.getElementById('mk')?.classList.remove('walk');return true;
+}
+/* the monkey goes to a stop, crossing to another area's screen when needed */
+async function travel(key,done){
+ const to=byKey[key],tz=zoneById(to.zone),fromKey=monkeyKey(),fz=zoneById(byKey[fromKey].zone),id=++trip,zs=setZ();
+ if(P.home)delete P.home[SET];
+ stand(key);
+ if(calm()){VZ=tz.id;mapPage();return done&&done()}
+ const ti=stopsOf(tz).findIndex(s=>s.key===key),fi=stopsOf(fz).findIndex(s=>s.key===fromKey);
+ if(fz!==tz){
+  const fwd=zs.indexOf(tz)>zs.indexOf(fz);
+  if(app.querySelector('#scene')?.dataset.z===fz.id){const m=placeMonkey(...GEO.pts[fi]);m.classList.add('walk');if(!await glide(GEO.pts[fi],[fwd?GEO.w+70:-70,GEO.pts[fi][1]-20],750,id))return}
+  VZ=tz.id;mapPage(fwd?'fromR':'fromL');
+  const s=fwd?0:stopsOf(tz).length-1,e=[fwd?-70:GEO.w+70,GEO.pts[s][1]];
+  placeMonkey(...e).classList.add('walk');await wait(260);
+  if(!await glide(e,GEO.pts[s],650,id)||!await walkIdx(s,ti,id))return;
+ }else{
+  if(app.querySelector('#scene')?.dataset.z!==tz.id){VZ=tz.id;mapPage()}
+  placeMonkey(...GEO.pts[fi]);
+  if(!await walkIdx(fi,ti,id))return;
+ }
+ document.getElementById('mk')?.classList.remove('walk');
+ if(fi!==ti||fz!==tz){SFX.chirp();await wait(260)}
+ if(id===trip)done&&done();
+}
+/* after a stage: show the map and let the monkey move on by itself */
+function moveOn(from){
+ TAB='map';if(from)stand(from);VZ=byKey[monkeyKey()].zone;render();
+ const nk=unlocked(),id=trip;
+ setTimeout(async()=>{if(id!==trip)return;
+  if(nk)return travel(nk,()=>stageCard(nk));
+  const g=GEO.pts.length-1;(P.home=P.home||{})[SET]=1;save();if(calm())return mapPage();
+  if(await walkIdx(g-1,g,id)){SFX.win();rain(50)}},450);
+}
+function stageCard(key){
+ const s=byKey[key],z=zoneById(s.zone),d=P.done[key];
+ modal(`<div class="stc"><div class="stars big">${starHtml(d?stars(key)||1:0)}</div><h3 class="ttl">${esc(z.name)} · ${s.boss?L('Kiểm tra cấp độ','Level test','Test de niveau'):L('Chặng ','Stage ','Étape ')+s.n}</h3>
+  <p>${s.boss?L(`Tất cả ${s.ids.length} từ của khu này. Qua được thì mở khu tiếp theo.`,`All ${s.ids.length} words of this area. Pass it to open the way ahead.`,`Les ${s.ids.length} mots de cette zone. Réussis-le pour ouvrir la suite.`):`${s.ids.length} ${L('từ','words','mots')}`}</p>
+  ${s.boss?'':`<div class="chips">${s.ids.slice(0,6).map(id=>`<span>${esc(W[id].clean)}</span>`).join('')}${s.ids.length>6?`<span>+${s.ids.length-6}</span>`:''}</div>`}
+  <div class="row" style="justify-content:center"><button type="button" class="ghost" data-x>${L('Để sau','Not now','Plus tard')}</button>${d&&!s.boss?`<button type="button" class="ghost" id="stt">${L('Kiểm tra nhanh','Quick test','Test rapide')}</button>`:''}<button type="button" class="btn" id="stp">${d?L('Chơi lại','Play again','Rejouer'):L('Chơi','Play','Jouer')} ▶</button></div></div>`,
+ b=>{b.querySelector('#stp').addEventListener('click',()=>{closeModal();start(key)});b.querySelector('#stt')?.addEventListener('click',()=>{closeModal();startTest(s.ids)});b.querySelector('#stp').focus()});
+}
+let lastW=innerWidth;
+addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(mapPage.t);mapPage.t=setTimeout(()=>{if(app.querySelector('#scene')&&!S){trip++;mapPage()}},150)});
+
+/* ---------- other pages ---------- */
+function worldsPage(){
+ const card=(s,name,sub)=>{const n=SETW[s].length,m=mastered(s),pc=Math.round(m/n*100);
+  return `<section class="world w${s}">${s?seaScene(pc):heroScene(pc)}<div class="in"><h2 class="ttl">${name}</h2><p>${sub}</p><div class="bar"><i style="width:${pc}%"></i></div><small>${m} / ${n} ${L('từ đã thuộc','words learned','mots appris')}</small>
+   <button type="button" class="btn" data-set="${s}">${s===SET?L('Đang chơi: tiếp tục','You are here: continue','Tu es ici : continuer'):L('Tới đây','Go here','Y aller')}</button></div></section>`};
+ app.innerHTML=`<div class="wrap"><h2 class="ttl pg">${L('Chọn thế giới','Choose a world','Choisis un monde')}</h2><div class="worlds">${card(0,L('Rừng chuối','Banana jungle','Jungle aux bananes'),L('Đi bộ xuyên rừng, từ A1 tới C2.','Walk through the forest, from A1 to C2.','Traverse la forêt à pied, de A1 à C2.'))}${card(1,L('Đảo chuối','Banana Island','L’île aux bananes'),L('Chèo thuyền ra đảo, từ B1 tới C2.','Sail to the island, from B1 to C2.','Navigue jusqu’à l’île, de B1 à C2.'))}</div></div>`;
+ app.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{chooseSet(+b.dataset.set);setTab('map')}));
+}
+let WF={z:null,f:'all',q:''};
+function wordsPage(){
+ const zs=setZ();if(!zs.some(z=>z.id===WF.z))WF.z=byKey[monkeyKey()].zone;
+ const fs=[['all',L('Tất cả','All','Tous')],['ok',L('Đã thuộc','Learned','Appris')],['weak',L('Hay sai','Tricky','Difficiles')],['new',L('Chưa học','Not learned yet','À apprendre')]];
+ app.innerHTML=`<div class="wrap"><h2 class="ttl pg">${L('Sổ từ vựng','Word book','Carnet de mots')}</h2>
+  <input id="wq" class="find" type="search" value="${esc(WF.q)}" placeholder="${L('Tìm trong cả thế giới này…','Search all words in this world…','Chercher dans tout ce monde…')}" aria-label="${L('Tìm từ','Search words','Chercher un mot')}">
+  <div class="areas" id="wz">${zs.map(z=>`<button type="button" data-z="${z.id}" aria-pressed="${z.id===WF.z}">${esc(z.name)}</button>`).join('')}</div>
+  <div class="areas sm" id="wf">${fs.map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k===WF.f}">${n}</button>`).join('')}</div><div id="wl"></div></div>`;
+ const list=()=>{const q=norm(WF.q),pool=q?SETW[SET]:zoneById(WF.z).ids.map(i=>W[i]);
+  const r=pool.filter(x=>{const w=P.w[x.id]||{};return(!q||norm(x.w+' '+x.m).includes(q))&&(WF.f==='all'||(WF.f==='ok'?w.m:WF.f==='weak'?w.weak:!w.m))});
+  const el=app.querySelector('#wl');el.innerHTML=`<p class="cnt">${r.length} ${L('từ','words','mots')}</p>`+(r.length?`<ul class="book">${r.map(x=>{const w=P.w[x.id]||{};return `<li><span class="st ${w.weak?'weak':w.m?'ok':''}" title="${w.weak?fs[2][1]:w.m?fs[1][1]:fs[3][1]}">${w.weak?'!':w.m?'✓':''}</span><div><b>${esc(x.w)}</b> <span class="tag">${esc(x.lv)}</span><br>${esc(x.m)}</div>${sayBtn(x.clean)}</li>`}).join('')}</ul>`:`<p>${L('Không có từ nào ở đây.','No words here.','Aucun mot ici.')}</p>`);
+  el.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>speak(b.dataset.say)))};
+ app.querySelector('#wq').addEventListener('input',e=>{WF.q=e.target.value;list()});
+ app.querySelectorAll('#wz button').forEach(b=>b.addEventListener('click',()=>{WF.z=b.dataset.z;WF.q='';wordsPage()}));
+ app.querySelectorAll('#wf button').forEach(b=>b.addEventListener('click',()=>{WF.f=b.dataset.f;wordsPage()}));list();
+}
+function practicePage(){
+ const wk=weakIds().length,known=SETW[SET].filter(x=>P.w[x.id]?.m).map(x=>x.id),n=known.length,no=L('Qua một chặng trước đã.','Clear a stage first.','Termine d’abord une étape.');
+ const c=(id,ic,t,d,on)=>`<section class="card prac"><span class="ic" aria-hidden="true">${ic}</span><h3 class="ttl">${t}</h3><p>${d}</p><button type="button" class="btn" id="${id}" ${on?'':'disabled'}>${L('Bắt đầu','Start','Commencer')}</button></section>`;
+ app.innerHTML=`<div class="wrap"><h2 class="ttl pg">${L('Luyện tập','Practice','S’exercer')}</h2><div class="pracs">
+  ${c('weak','🎯',L('Từ hay sai','Tricky words','Mots difficiles'),wk?L(`${wk} từ bạn từng trả lời sai.`,`${wk} ${wk>1?'words':'word'} you missed before.`,`${wk} mot${wk>1?'s':''} déjà raté${wk>1?'s':''}.`):L('Chưa có từ nào sai.','Nothing to review right now.','Rien à revoir pour l’instant.'),wk)}
+  ${c('mix','🎲',L('Trộn 10 từ','Mix of 10','Mélange de 10'),n?L('10 từ bất kỳ bạn đã học, để xem còn nhớ không.','10 random words you have learned, to see if they stuck.','10 mots appris au hasard, pour vérifier ta mémoire.'):no,n)}
+  ${c('wrt','✍️',L('Tự đặt câu','Write sentences','Écrire des phrases'),n?L('Viết câu với 5 từ bạn đã học.','Write a sentence with 5 words you have learned.','Écris une phrase avec 5 mots appris.'):no,n)}</div></div>`;
+ app.querySelector('#weak').addEventListener('click',startWeak);
+ app.querySelector('#mix').addEventListener('click',()=>{startTest(shuffle(known).slice(0,10));});
+ app.querySelector('#wrt').addEventListener('click',()=>startWrite(shuffle(known).slice(0,5)));
+}
+function mePage(){
+ const m=mastered(),N=SETW[SET].length,all=setS(),got=all.reduce((a,s)=>a+(P.done[s.key]?stars(s.key)||1:0),0);
+ app.innerHTML=`<div class="wrap"><h2 class="ttl pg">${L('Tiến độ của bạn','Your progress','Tes progrès')}</h2>
+  <div class="tot"><div><b>${m}<small>/${N}</small></b>${L('từ đã thuộc','words learned','mots appris')}</div><div><b>${got}<small>/${all.length*3}</small></b>${L('sao','stars','étoiles')}</div><div><b>${P.bananas}</b>${L('chuối','bananas','bananes')}</div></div>
+  <div class="card">${setZ().map(z=>{const d=z.ids.filter(i=>P.w[i]?.m).length;return `<div class="zr"><b>${esc(z.name)}</b><span>${esc(z.label)} · ${d}/${z.ids.length}${P.done[z.boss.key]?' ✓':''}</span><div class="prog"><i style="width:${d/z.ids.length*100}%"></i></div></div>`}).join('')}</div>
   <details class="card" style="margin:18px 0" ${m?'':'open'}><summary class="ttl" style="font-size:22px;cursor:pointer">${L('Cách chơi','How to play','Comment jouer')}</summary>
    <ol style="margin:10px 0 0;padding-left:20px">
-    <li>${sea()?L('Bạn là khỉ con trên thuyền. Mỗi vùng biển là một phần của danh sách từ (B1–B2 tới C2), chia thành các chặng khoảng 10 từ.','You are the monkey in the boat. Each stretch of sea is a level (B1–B2 up to C2), split into stages of about 10 words.','Tu es le singe dans le bateau. Chaque zone de mer est un niveau (de B1–B2 à C2), divisé en étapes d’environ 10 mots.'):L('Bạn là khỉ con. Mỗi khu rừng là một cấp độ (A1–A2 tới C2), chia thành các chặng khoảng 10 từ.','You are the monkey. Each forest zone is a level (A1–A2 up to C2), split into stages of about 10 words.','Tu es le singe. Chaque zone de la forêt est un niveau (de A1–A2 à C2), divisé en étapes d’environ 10 mots.')}</li>
-    <li>${L('Mỗi chặng bắt đầu bằng thẻ từ: đọc nghĩa, ví dụ và nghe phát âm.','Each stage starts with flashcards: read the meaning and example, and listen to the pronunciation.','Chaque étape commence par des cartes : lis le sens et l’exemple, et écoute la prononciation.')}</li>
-    <li>${L('Sau đó là câu hỏi: chọn nghĩa, chọn từ tiếng Pháp, điền vào câu, nghe rồi chọn, gõ từ, hoặc nghe rồi viết lại. Phím 1–4 và Enter dùng được.','Then come the questions: pick the meaning, pick the French word, fill the gap, listen and choose, type the word, or listen and write it. Keys 1–4 and Enter work.','Ensuite viennent les questions : choisis le sens, choisis le mot français, complète la phrase, écoute et choisis, tape le mot, ou écoute et écris-le. Les touches 1–4 et Entrée fonctionnent.')}</li>
-    <li>${sea()?L('Đúng thì thuyền tiến gần đảo hơn. Sai thì sóng đẩy thuyền, từ đó quay lại và bạn phải đúng 2 lần mới qua.','Right answers sail the boat closer to the island. Miss one and a wave rocks the boat: the word comes back and you need it right twice to pass.','Une bonne réponse rapproche le bateau de l’île. Une erreur et une vague le secoue : le mot revient et il faut le réussir deux fois.'):L('Đúng thì khỉ leo lên cây. Sai thì khỉ trượt chân, từ đó quay lại và bạn phải đúng 2 lần mới qua.','Right answers make the monkey climb. Miss one and the monkey slips: the word comes back and you need it right twice to pass.','Une bonne réponse fait grimper le singe. Une erreur le fait glisser : le mot revient et il faut le réussir deux fois.')}</li>
-    <li>${L('Đúng 5 câu liên tiếp được thêm 1 quả chuối. Cuối mỗi khu vực là bài kiểm tra tất cả các từ; qua rồi mới tới khu tiếp theo.','5 right in a row earns a bonus banana. Each zone ends with a test of all its words, and you must pass it to reach the next zone.','5 bonnes réponses de suite rapportent une banane bonus. Chaque zone se termine par un test de tous ses mots, à réussir pour passer à la zone suivante.')}</li>
+    <li>${L('Bạn là khỉ con. Trên bản đồ, bấm vào một chặng để khỉ con đi tới đó rồi chơi.','You are the monkey. On the map, tap a stop to send the monkey there, then play.','Tu es le singe. Sur la carte, touche une étape pour y envoyer le singe, puis joue.')}</li>
+    <li>${L('Mỗi chặng có khoảng 10 từ: xem thẻ từ trước, rồi trả lời câu hỏi.','Each stage has about 10 words: see the flashcards first, then answer the questions.','Chaque étape a environ 10 mots : d’abord les cartes, puis les questions.')}</li>
+    <li>${L('Sai từ nào thì từ đó quay lại, và bạn phải đúng 2 lần mới qua.','Miss a word and it comes back: you need it right twice to pass.','Un mot raté revient : il faut le réussir deux fois.')}</li>
+    <li>${L('Đúng ngay lần đầu càng nhiều thì càng nhiều sao: 60% được 2 sao, 90% được 3 sao.','More right on the first try means more stars: 60% earns 2 stars, 90% earns 3.','Plus tu réussis du premier coup, plus tu gagnes d’étoiles : 60 % pour 2, 90 % pour 3.')}</li>
+    <li>${L('Cuối mỗi khu là bài kiểm tra tất cả các từ. Qua được thì khỉ con sang khu tiếp theo.','Each area ends with a test of all its words. Pass it and the monkey moves on to the next area.','Chaque zone finit par un test de tous ses mots. Réussis-le et le singe passe à la zone suivante.')}</li>
    </ol></details>
-  <div class="zone" style="background:${sea()?'#0b7566':'#c48a00'};text-align:center">
-   <svg width="${sea()?190:110}" height="${sea()?170:110}" viewBox="0 0 120 120"><use href="#${sea()?'isle':'bunch'}"/></svg>
-   <h3>${sea()?L('Đảo chuối','Banana Island','L’île aux bananes'):L('Buồng chuối vàng','The golden bananas','Les bananes dorées')}</h3><div class="sub" style="margin:4px 0 0">${cur?L('Hoàn thành bài kiểm tra C2 để tới đây','Pass the C2 test to get here','Réussis le test C2 pour arriver ici'):L('Khỉ con đã ăn no nê!','The monkey has eaten its fill!','Le singe a mangé à sa faim !')}</div>
-  </div>
-  ${useYT?'':`<p style="text-align:center;font-size:14px;color:var(--soft)">${L('Trang này phát nhạc rừng tự tạo. Bài nhạc YouTube của bạn chỉ phát được trong bản tải về, hoặc mở ở đây:','This page plays its own jungle music. Your YouTube song plays in the downloaded copy, or open it here:','Cette page joue sa propre musique de jungle. Ta chanson YouTube est ici :')} <a href="https://www.youtube.com/watch?v=${YT}">YouTube</a></p>`}
-  <div class="row" style="justify-content:center;margin:24px 0 40px">
-   <button class="ghost" id="reset" type="button">${L('Bắt đầu lại từ đầu','Start over from the beginning','Tout recommencer depuis le début')}</button>
-  </div>
- </div>`;
- app.querySelectorAll('.setb').forEach(b=>b.addEventListener('click',()=>{if(+b.dataset.set===SET)return;SET=+b.dataset.set;try{localStorage.setItem('khi-set',SET)}catch(e){}SFX.flip();render()}));
- app.querySelector('#go')?.addEventListener('click',()=>start(cur));
- app.querySelector('#weak')?.addEventListener('click',()=>startWeak());
+  ${useYT?'':`<p style="text-align:center;font-size:14px;color:var(--soft)">${L('Trang này phát nhạc rừng tự tạo. Bài nhạc YouTube của bạn ở đây:','This page plays its own jungle music. Your YouTube song is here:','Cette page joue sa propre musique de jungle. Ta chanson YouTube est ici :')} <a href="https://www.youtube.com/watch?v=${YT}">YouTube</a></p>`}
+  <div class="row" style="justify-content:center"><button class="ghost" id="reset" type="button">${L('Bắt đầu lại từ đầu','Start over from the beginning','Tout recommencer depuis le début')}</button></div></div>`;
  app.querySelector('#reset').addEventListener('click',confirmReset);
- app.querySelector('#hm').addEventListener('click',()=>SFX.happy());
- app.querySelectorAll('.node').forEach(b=>b.addEventListener('click',()=>{if(isOpen(b.dataset.k))jumpTo(b,()=>start(b.dataset.k));else{b.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:300})}}));
- drawTrails();
- snap();
-}
-/* pick a word set: jungle or ocean */
-function setsHtml(){
- const b=(s,ic,name)=>`<button type="button" class="setb" data-set="${s}" aria-pressed="${s===SET}"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${ic}"/></svg><span><b>${name}</b><small>${mastered(s)} / ${SETW[s].length} ${L('từ','words','mots')}</small></span></button>`;
- return `<div class="sets" role="group" aria-label="${L('Chọn bộ từ','Choose a word set','Choisis une liste de mots')}">${b(0,'monkey',L('Rừng chuối','Banana jungle','Jungle aux bananes'))}${b(1,'boat',L('Đảo chuối','Banana Island','Île aux bananes'))}</div>`}
-/* winding jungle trail through the stage buttons */
-function drawTrails(){app.querySelectorAll('.path').forEach(pa=>{const sv=pa.querySelector('.trail');if(!sv)return;const R=pa.getBoundingClientRect();
- const pts=[...pa.querySelectorAll('.node .dot')].map(d=>{const r=d.getBoundingClientRect();return[r.left+r.width/2-R.left,r.top+r.height/2-R.top]});
- if(pts.length<2)return;let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i],m=(b+e)/2;d+=` C${a} ${m} ${c} ${m} ${c} ${e}`}
- sv.innerHTML=`<path d="${d}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="20" stroke-linecap="round"/><path d="${d}" fill="none" stroke="rgba(255,236,170,.75)" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"/>`})}
-addEventListener('resize',()=>{clearTimeout(drawTrails.t);drawTrails.t=setTimeout(()=>{if(app.querySelector('.trail'))drawTrails()},150)});
-document.fonts?.ready?.then(()=>{if(app.querySelector('.trail'))drawTrails()});
-/* the monkey leaps from its stage to the one you picked */
-function jumpTo(btn,done){
- const from=app.querySelector('.node .mkw svg');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(!from||reduce||btn.querySelector('.mkw')){SFX.chirp();return done()}
- const a=from.getBoundingClientRect(),b=btn.getBoundingClientRect();
- const tx=(btn.classList.contains('l2')?b.left-70:b.right+4),ty=b.top+b.height/2-46;
- const f=document.createElement('div');f.className='flyer';f.innerHTML=mk(80);
- f.style.left=a.left+'px';f.style.top=a.top+'px';document.body.appendChild(f);from.style.visibility='hidden';
- const dx=tx-a.left,dy=ty-a.top,up=-Math.max(90,Math.abs(dx)*.35);
- SFX.monkey();
- f.animate(sea()?[{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx*.3}px,${dy*.3}px) rotate(-10deg)`},{transform:`translate(${dx*.7}px,${dy*.7}px) rotate(10deg)`},{transform:`translate(${dx}px,${dy}px) rotate(0)`}]:[{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx*.5}px,${dy*.5+up}px) rotate(${dx>0?200:-200}deg)`},{transform:`translate(${dx}px,${dy}px) rotate(360deg)`}],{duration:Math.min(1100,600+Math.abs(dy)*.6),easing:'ease-in-out'}).onfinish=()=>{f.remove();done()};
 }
 function heroScene(pct){
  const y=Math.max(8,138-pct*1.25);
@@ -605,48 +764,10 @@ function seaScene(pct){
   <use href="#fish" x="226" y="202" width="30" height="19" color="#ff9a6b"/>
  </svg>`;
 }
-function seaDeco(z,r){
- const g=(id,css,col,fl)=>`<svg class="sw ${fl?'fl':''}" style="${css};color:${col}" viewBox="0 0 100 100"><use href="#${id}"/></svg>`;
- const own={OA:g('isle','right:-10px;top:12px;width:110px;height:110px','#fff')+g('cloud','left:4%;top:34%;width:90px;height:90px','rgba(255,255,255,.35)',1),
-  OB:g('coral','left:-6px;bottom:4px;width:110px;height:110px','#ff8a73')+g('coral','right:2px;bottom:0;width:86px;height:86px','#ffc36b')+g('coral','right:-14px;top:22%;width:90px;height:90px','#f49ac1'),
-  OC:g('cloud','right:4%;top:0;width:130px;height:110px','rgba(210,222,240,.55)',1)+g('bolt','right:12%;top:78px;width:52px;height:52px','#ffd23f')+g('cloud','left:2%;top:40%;width:110px;height:100px','rgba(210,222,240,.4)',1)+g('fin','left:6%;bottom:18px;width:64px;height:64px','#1a2740',1),
-  OD:g('isle','right:-6px;bottom:8px;width:150px;height:150px','#fff')+g('isle','left:-20px;top:24%;width:90px;height:90px','#fff')}[z.id];
- const cols=['#ffb24d','#ff8a73','#ffe27a'];
- return `<div class="deco" aria-hidden="true">${own}
-  ${[0,1,2].map(k=>g('fish',`left:${6+r(k)*78}%;top:${22+k*26}%;width:46px;height:46px;opacity:.55;animation-delay:-${k*2.4}s`,cols[k],1)).join('')}
-  ${[0,1,2,3,4].map(k=>`<i class="bub" style="left:${8+r(k+2)*84}%;bottom:${10+r(k+5)*50}%;animation-delay:-${k*1.5}s"></i>`).join('')}
-  <div class="wv a"></div><div class="wv b"></div></div>`;
-}
-function zoneHtml(z,cur){
- const doneN=z.stages.filter(s=>P.done[s.key]).length;
- const learned=z.ids.filter(id=>P.w[id]?.m).length;
- const node=(s,i)=>{
-  const st=P.done[s.key]?'done':(s.key===cur?'cur':(isOpen(s.key)?'':'lock'));
-  const words=s.ids.slice(0,3).map(id=>W[id].clean).join(', ');
-  return `<button class="node ${st} ${s.boss?'boss':''} l${s.boss?1:[0,1,2,1][i%4]}" data-k="${s.key}" ${st==='lock'?'aria-disabled="true"':''}>
-   <span class="dot">${st==='lock'?'🔒':s.boss?'!':(P.done[s.key]?'✓':s.n)}</span>
-   <span><b>${s.boss?L('Kiểm tra cấp độ ','Level test ','Test de niveau ')+esc(z.label):L('Chặng ','Stage ','Étape ')+s.n+' · '+s.ids.length+L(' từ',' words',' mots')}</b><small>${s.boss?L('Tất cả '+s.ids.length+' từ, sai phải làm lại','All '+s.ids.length+' words, misses get retested','Les '+s.ids.length+' mots, les erreurs reviennent'):esc(words)+'…'}</small></span>
-   ${s.key===cur?`<span class="mkw">${mk(70)}</span>`:''}
-  </button>`};
- const zi=ZONES.indexOf(z),r=k=>((zi*7+k*13)%10)/10;
- const deco=sea()?seaDeco(z,r):`<div class="deco" aria-hidden="true">
-  <svg class="bt sway" style="left:-18px;bottom:6px" viewBox="0 0 303 420"><use href="#btree"/></svg>
-  <svg class="bt sway" style="right:-14px;top:${30+r(1)*30}%;animation-delay:-2s" viewBox="0 0 303 420"><use href="#btree"/></svg>
-  ${z.stages.length>5?`<svg class="bt sway" style="left:-24px;top:${18+r(2)*20}%;animation-delay:-1s;width:90px;height:124px" viewBox="0 0 303 420"><use href="#btree"/></svg>`:''}
-  ${[18,46,78].map((x,k)=>`<svg class="vine" style="left:${x+r(k)*8}%;animation-delay:-${k*1.3}s;height:${70+r(k+3)*70}px" viewBox="0 0 40 120" preserveAspectRatio="none"><path d="M20 0 C 6 30, 34 60, 20 120" stroke="#7fc46f" stroke-width="5" fill="none"/><ellipse cx="11" cy="40" rx="8" ry="4" fill="#7fc46f" transform="rotate(-30 11 40)"/><ellipse cx="29" cy="78" rx="8" ry="4" fill="#7fc46f" transform="rotate(30 29 78)"/></svg>`).join('')}
-  ${[0,1,2,3,4].map(k=>`<i class="ff" style="left:${8+r(k)*84}%;top:${15+r(k+5)*70}%;animation-delay:-${k*1.2}s;animation-duration:${5+k}s"></i>`).join('')}
-  <svg class="grass" viewBox="0 0 400 46" preserveAspectRatio="none"><path d="M0 46 Q40 10 80 30 T160 24 T240 30 T320 20 T400 28 V46Z" fill="rgba(0,0,0,.16)"/></svg>
- </div>`;
- return `<section class="zone" style="background-color:${z.color}">${deco}
-  <h3>${esc(z.name)} · ${esc(z.label)}</h3>
-  <div class="sub">${esc(z.desc)} · ${learned}/${z.ids.length} ${L('từ đã thuộc','words learned','mots appris')} · ${doneN}/${z.stages.length} ${L('chặng','stages','étapes')}${P.done[z.boss.key]?L(' · đã qua bài kiểm tra',' · test passed',' · test réussi'):''}</div>
-  <div class="path"><svg class="trail" aria-hidden="true"></svg>${z.stages.map(node).join('')}${node(z.boss,0)}</div>
- </section>`;
-}
 function confirmReset(){
  modal(`<h3 class="ttl" style="font-size:26px">${L('Bắt đầu lại?','Start over?','Tout recommencer ?')}</h3><p>${L('Tiến độ của bộ từ này (các chặng đã qua, từ đã thuộc) sẽ bị xoá. Bộ kia và số chuối vẫn giữ nguyên.','Your progress in this set (stages cleared, words learned) will be erased. The other set and your bananas are kept.','Ta progression dans cette liste (étapes, mots appris) sera effacée. L’autre liste et tes bananes sont conservées.')}</p>
  <div class="row"><button class="ghost" data-x>${L('Huỷ','Cancel','Annuler')}</button><button class="btn" id="yes" style="background:var(--coral);box-shadow:0 4px 0 #b9432c;color:#fff">${L('Xoá và chơi lại','Erase and restart','Effacer et recommencer')}</button></div>`,
- b=>b.querySelector('#yes').addEventListener('click',()=>{setS().forEach(s=>delete P.done[s.key]);SETW[SET].forEach(x=>delete P.w[x.id]);save();closeModal();render()}));
+ b=>b.querySelector('#yes').addEventListener('click',()=>{setS().forEach(s=>delete P.done[s.key]);setS().forEach(s=>{if(P.stars)delete P.stars[s.key]});if(P.at)delete P.at[SET];if(P.home)delete P.home[SET];SETW[SET].forEach(x=>delete P.w[x.id]);save();closeModal();render()}));
 }
 const M=document.getElementById('modal'),MB=document.getElementById('modalBody');
 function modal(html,bind){MB.innerHTML=html;M.classList.remove('hide');MB.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',closeModal));bind?.(MB);MB.querySelector('button')?.focus()}
@@ -656,7 +777,7 @@ M.addEventListener('click',e=>{if(e.target===M)closeModal()});
 /* ---------- sessions ---------- */
 // item: {id,need,streak,tries}
 function start(key){
- const s=byKey[key]; const z=ZONES.find(q=>q.id===s.zone);
+ const s=byKey[key]; const z=ZONES.find(q=>q.id===s.zone);TAB='map';VZ=z.id;trip++;stand(key);
  S={key,boss:!!s.boss,mode:s.boss?'boss':'learn',title:s.boss?L('Kiểm tra cấp độ ','Level test ','Test de niveau ')+z.label:z.name+L(' · chặng ',' · stage ',' · étape ')+s.n,zone:z.id,
   ids:s.ids.slice(),card:0,queue:[],total:0,doneN:0,first:{},missed:[],cur:null,ans:null,qn:0};
  if(s.boss){S.queue=shuffle(s.ids).map(id=>({id,need:1,k:0}));S.total=s.ids.length}
@@ -695,7 +816,7 @@ function draw(){
  drawQ();
 }
 function shell(inner){
- app.innerHTML=`<div class="wrap"><div class="row" style="margin:0 0 12px"><button class="ghost" id="back" type="button">← ${L('Bản đồ','Map','Carte')}</button><h2 class="ttl" style="font-size:24px;flex:1">${esc(S.title)}</h2></div>
+ app.innerHTML=`<div class="wrap"><div class="row" style="margin:0 0 12px"><button class="ghost" id="back" type="button">← ${tabName(TAB)}</button><h2 class="ttl" style="font-size:24px;flex:1">${esc(S.title)}</h2></div>
  <div class="play${sea()?' sail':''}">${treeHtml()}<div class="card" id="card">${inner}</div></div></div>`;
  app.querySelector('#back').addEventListener('click',()=>{render()});
  app.querySelector('#tmk')?.addEventListener('click',e=>{SFX.chirp();e.currentTarget.classList.remove('hop');void e.currentTarget.offsetWidth;e.currentTarget.classList.add('hop')});
@@ -845,7 +966,7 @@ function startWrite(ids){
  app.innerHTML=`<div class="wrap"><div class="card"><h2 class="ttl" style="font-size:30px">${L('Tự đặt câu','Write your own sentences','Écris tes propres phrases')}</h2>
   <p style="color:var(--soft)">${L('Viết một câu tiếng Pháp có dùng mỗi từ. Trò chơi kiểm tra bạn đã dùng đúng từ và câu đủ dài; nó không chấm ngữ pháp, nên hãy so với câu mẫu.','Write a French sentence using each word. The game checks that you used the word and wrote a full sentence; it can’t check grammar, so compare with the example.','Écris une phrase en français avec chaque mot. Le jeu vérifie que tu as utilisé le mot et écrit une vraie phrase ; il ne corrige pas la grammaire, alors compare avec l’exemple.')}</p>
   <ol class="list write">${ids.map(id=>{const x=W[id];return `<li data-id="${id}"><div><b>${esc(x.w)}</b> = ${esc(x.m)} ${sayBtn(x.clean)}</div><textarea spellcheck="false" placeholder="${L('Câu của bạn…','Your sentence…','Ta phrase…')}"></textarea><div class="row" style="margin-top:0"><button type="button" class="btn chk">${L('Kiểm tra','Check','Vérifier')}</button><span class="res"></span></div></li>`}).join('')}</ol>
-  <div class="row" style="justify-content:center"><button class="btn" id="map">${L('Về bản đồ','Back to map','Retour à la carte')}</button></div></div></div>`;
+  <div class="row" style="justify-content:center"><button class="btn" id="map">${TAB==='map'?L('Về bản đồ','Back to map','Retour à la carte'):tabName(TAB)}</button></div></div></div>`;
  app.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>speak(b.dataset.say)));
  app.querySelectorAll('.write li').forEach(li=>{const x=W[+li.dataset.id];li.querySelector('.chk').addEventListener('click',()=>{
   const t=li.querySelector('textarea').value.trim(),n=norm(t),words=n.split(' ').filter(Boolean);
@@ -871,6 +992,8 @@ function finish(){
  const ids=S.ids;const firstOk=ids.filter(id=>S.first[id]).length;
  let gained=0;
  if(S.key&&!P.done[S.key]){P.done[S.key]=1;gained=S.boss?5:1;P.bananas+=gained}
+ const got=firstOk/ids.length>=.9?3:firstOk/ids.length>=.6?2:1,from=S.key,home=!unlocked()&&from===setS()[setS().length-1].key;
+ if(from){P.stars=P.stars||{};P.stars[from]=Math.max(P.stars[from]||0,got)}
  ids.forEach(id=>{ws(id).m=1});
  save();header();
  SFX.win();rain(S.boss?60:28);monkeyBurst(S.boss||S.test?3:[0,1,2,4][rnd(4)]);
@@ -884,20 +1007,21 @@ function finish(){
  app.innerHTML=`<div class="wrap"><div class="card end">
   <svg class="mkbig" viewBox="0 0 120 120"><use href="#${allDone&&S.boss&&!S.test?(sea()?'isle':'bunch'):sea()?'boat':'monkey'}"/></svg>
   <h2>${esc(title)}</h2>
+  ${from?`<div class="stars big" role="img" aria-label="${got}/3">${starHtml(got)}</div>`:''}
   <p>${S.best>2?L('Combo dài nhất','Best combo','Meilleure série')+': <b>×'+S.best+'</b> · ':''}${L('Đúng ngay lần đầu','Right on the first try','Réussi du premier coup')}: <b>${firstOk}/${ids.length}</b>.${gained?L(` Bạn nhặt được ${gained} quả chuối.`,` You picked up ${gained} banana${gained>1?'s':''}.`,` Tu as gagné ${gained} banane${gained>1?'s':''}.`):''}</p>
   ${S.boss&&!S.test&&!allDone&&sea()&&nz?`<p>${L(`Đường tới ${nz.tv} đã mở.`,`The way to the ${nz.te} is open.`,`La route vers ${nz.tf} est ouverte.`)}</p>`:S.boss&&!S.test&&!allDone&&!sea()?`<p>${L('Cửa vào '+esc(ZONES[ZONES.indexOf(z)+1]?.name||'')+' đã mở.','The way to the '+esc(ZONES[ZONES.indexOf(z)+1]?.name||'')+' is open.','Le chemin vers la '+esc(ZONES[ZONES.indexOf(z)+1]?.name||'')+' est ouvert.')}</p>`:''}
   ${missed.length?`<h3 class="ttl" style="font-size:20px;margin-top:10px">${L('Những từ bạn đã sai (đã được đưa vào mục ôn tập)','Words you missed (added to your review list)','Mots ratés (ajoutés à ta liste de révision)')}</h3><ul class="list">${missed.map(x=>`<li><b>${esc(x.w)}</b> = ${esc(x.m)}</li>`).join('')}</ul>`:`<p>${L('Không sai từ nào. Tuyệt vời!','No mistakes. Amazing!','Aucune erreur. Incroyable !')}</p>`}
   <div class="row" style="justify-content:center">
    ${ids.length?`<button class="ghost" id="tst">${L('Kiểm tra lại chặng này','Test me on this stage','Faire un test de l’étape')}</button><button class="ghost" id="wr">${L('Tự đặt câu','Write my own sentences','Écrire mes phrases')}</button>`:''}
-   <button class="ghost" id="map">${L('Về bản đồ','Back to map','Retour à la carte')}</button>
-   ${nk?`<button class="btn" id="nx">${byKey[nk].boss?L('Làm bài kiểm tra cấp độ','Take the level test','Passer le test de niveau'):L('Chặng tiếp theo','Next stage','Étape suivante')}</button>`:''}
+   <button class="ghost" id="map">${TAB==='map'?L('Về bản đồ','Back to map','Retour à la carte'):tabName(TAB)}</button>
+   ${nk||home?`<button class="btn" id="nx">${!nk?(sea()?L('Lên đảo chuối','Land on Banana Island','Débarquer sur l’île'):L('Tới lấy chuối','Go get the bananas','Va chercher les bananes')):L('Đi tiếp','Continue the journey','Continuer le voyage')} →</button>`:''}
   </div>
   ${log.length?`<details class="rev" style="text-align:left;margin-top:16px"><summary class="ttl" style="font-size:20px;cursor:pointer">${L('Xem lại câu trả lời','Review my answers','Revoir mes réponses')} (${log.filter(a=>a.ok).length}/${log.length} ✓)</summary><ul class="list">${log.map(a=>`<li class="${a.ok?'ok':'no'}">${a.ok?'✅':'❌'} <b>${esc(W[a.id].w)}</b> · ${L('Bạn trả lời','You answered','Ta réponse')}: <i>${esc(a.you||'—')}</i>${a.ok?'':` · ${L('Đáp án','Answer','Réponse')}: <b class="r">${esc(a.right)}</b>`}</li>`).join('')}</ul></details>`:''}
  </div></div>`;
  app.querySelector('#tst')?.addEventListener('click',()=>startTest(ids));
  app.querySelector('#wr')?.addEventListener('click',()=>startWrite(ids));
  app.querySelector('#map').addEventListener('click',render);
- app.querySelector('#nx')?.addEventListener('click',()=>start(nk));
+ app.querySelector('#nx')?.addEventListener('click',()=>moveOn(from));
  app.querySelector('#nx,#map').focus();
  S=null;snap();
 }
