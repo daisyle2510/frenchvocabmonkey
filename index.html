@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Khỉ con đi tìm chuối</title>
-<meta name="claude:search" content="A French vocabulary game where a cartoon monkey climbs through a jungle to reach its banana. Each forest zone is a CEFR level from A1 to C2, split into short stages of flashcards and quizzes with explanations in Vietnamese. Missed words come back until they are remembered, and each level ends with a test. Similar to a gamified flashcard or spaced-repetition app.">
+<title>Where is my banana?</title>
+<meta name="claude:search" content="Where is my banana? A French vocabulary game for the TCF exam. A cartoon monkey walks through a jungle and sails to an island to find its bananas. Each area is a CEFR level from A1 to C2, split into short stages of flashcards and quizzes with meanings in English and Vietnamese. Missed words come back until they are remembered, and each level ends with a test.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap&subset=vietnamese" rel="stylesheet">
 <style>
@@ -31,11 +31,6 @@ header.top h1{font-size:26px;flex:1}
 .hmk{animation:hjump 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes hjump{0%,55%,100%{transform:translate(0,0)}65%{transform:translate(-14px,-34px) rotate(-12deg)}75%{transform:translate(0,0) scale(1.08,.9)}85%{transform:translate(12px,-20px) rotate(10deg)}95%{transform:translate(0,0)}}
 @keyframes bounce{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-18px) rotate(-8deg)}50%{transform:translateY(0) scale(1.06,.92)}65%{transform:translateY(-8px) rotate(6deg)}80%{transform:translateY(0)}}
-.yt .ytn{display:none;position:absolute;left:0;right:0;bottom:0;background:var(--ban);color:#3a2a00;font:800 13px Nunito;text-align:center;padding:4px;pointer-events:none}
-.yt.nudge{outline:3px solid var(--ban)}.yt.nudge .ytn{display:block}
-.yt iframe{height:auto}
-.bar{height:14px;background:rgba(0,0,0,.25);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ban);border-radius:99px;transition:width .5s}
 /* sentence building */
 .bld{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
 .tiles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
@@ -137,11 +132,6 @@ body.ocean{--bg:light-dark(#e3f4fa,#0b1c2a);--ink:light-dark(#0f2b3d,#e4f3fa);--
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
 .float{position:fixed;z-index:31;pointer-events:none;font:800 22px "Baloo 2";color:var(--banD);animation:up 1s forwards}
 @keyframes up{to{transform:translateY(-60px);opacity:0}}
-.yt{position:fixed;right:12px;bottom:12px;z-index:25;width:220px;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-.yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.yt button{position:absolute;top:4px;right:4px;min-height:28px;min-width:28px;padding:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-weight:800}
-@media(max-width:640px){.yt{width:150px;right:8px;bottom:8px}}
-.yt.mini{width:64px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* tabs and pages */
 .pill .tx{margin-left:2px}.pill.off{opacity:.6}
@@ -155,7 +145,7 @@ body.ocean{--bg:light-dark(#e3f4fa,#0b1c2a);--ink:light-dark(#0f2b3d,#e4f3fa);--
 .playing #tabs{display:none}
 @media(max-width:640px){#tabs{position:fixed;left:0;right:0;bottom:0;z-index:24;border:0;border-top:2px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0}
  #tabs button{flex:1;flex-direction:column;gap:1px;font-size:12px;padding:5px 2px}#tabs i{position:absolute;top:2px;right:10%}
- body{padding-bottom:64px}.yt{bottom:76px!important}.playing .yt{bottom:8px!important}}
+ body{padding-bottom:64px}}
 .pg{font-size:32px;margin:6px 0 14px}
 /* map */
 .mapw{max-width:932px;margin:auto;padding:12px 16px}
@@ -266,7 +256,7 @@ body.ocean{--bg:light-dark(#e3f4fa,#0b1c2a);--ink:light-dark(#0f2b3d,#e4f3fa);--
 </svg>
 
 <header class="top"><div class="in">
- <h1 id="h1">Khỉ con đi tìm chuối</h1>
+ <h1 id="h1">Where is my banana?</h1>
  <button class="pill" id="lang" type="button" style="min-height:36px;border:0;color:inherit;cursor:pointer" aria-label="Language">EN · VI</button>
  <button class="pill" id="snd" type="button" style="min-height:36px;border:0;color:inherit;cursor:pointer" aria-label="Sound">Sound on</button>
  <button class="pill" id="mus" type="button" style="min-height:36px;border:0;color:inherit;cursor:pointer" aria-label="Music">Music on</button>
@@ -276,7 +266,7 @@ body.ocean{--bg:light-dark(#e3f4fa,#0b1c2a);--ink:light-dark(#0f2b3d,#e4f3fa);--
 <nav id="tabs" aria-label="Pages"></nav>
 
 <main id="app"></main>
-<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 70px">Version 11 · Dec 24 · music: Ratatouille ambient music</p>
+<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 70px">Version 12 · Dec 24</p>
 
 <div class="modal hide" id="modal"><div class="card" id="modalBody"></div></div>
 
@@ -363,7 +353,7 @@ W.forEach(x=>{x.sent=mkSent(x.fr)});
 function applyLang(){W.forEach(x=>{x.m=LANG==='vi'?x.mV:(x.mE||x.mV);x.vi=LANG==='vi'?x.vV:(x.vE||x.vV)});ZONES.forEach(z=>{z.name=L(z.nv,z.ne,z.nf);z.desc=L(z.dv,z.de,z.df);if(z.part!=null)z.label='C1 · '+L('phần ','part ','partie ')+(z.part+1)});document.documentElement.lang=LANG}
 applyLang();
 document.getElementById('snd').addEventListener('click',()=>{SOUND=!SOUND;try{localStorage.setItem('khi-snd',SOUND?'1':'0')}catch(e){}header();music(SOUND);SFX.chirp()});
-document.getElementById('mus').addEventListener('click',()=>{MUSIC=!MUSIC;try{localStorage.setItem('khi-mus',MUSIC?'1':'0')}catch(e){}header();musicStarted=false;music(MUSIC);if(MUSIC)kick()});
+document.getElementById('mus').addEventListener('click',()=>{MUSIC=!MUSIC;try{localStorage.setItem('khi-mus',MUSIC?'1':'0')}catch(e){}header();music(MUSIC)});
 document.getElementById('lang').addEventListener('click',()=>{LANG=LANG==='en'?'fr':LANG==='fr'?'vi':'en';try{localStorage.setItem('khi-lang3',LANG)}catch(e){}applyLang();if(S){if(S.mode==='quiz'&&S.cur&&S.ans===null&&S.cur.t==='fr2vi'){}draw()}else render()});
 
 /* ---------- state ---------- */
@@ -404,9 +394,8 @@ function speak(t,rate=.9){const i=AUD[t];if(i==null)return speakTTS(t,rate);
  try{speechSynthesis.cancel()}catch(e){}
  try{if(curA)curA.pause();const a=new Audio('audio/'+i+'.mp3');curA=a;a.playbackRate=rate<.8?.7:1;a.preservesPitch=true;
   let fb=false;const back=()=>{if(fb)return;fb=true;speakTTS(t,rate)};
-  if(musicEl&&!musicEl.paused){musicEl.volume=.06;a.onended=()=>{if(musicEl)musicEl.volume=.28}}
-  a.addEventListener('ended',()=>ytDuck(false));ytDuck(true);a.onerror=()=>{ytDuck(false);back()};const p=a.play();p&&p.catch&&p.catch(back)}catch(e){speakTTS(t,rate)}}
-function speakTTS(t,rate=.9){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=rate;if(musicEl&&!musicEl.paused){musicEl.volume=.06;u.onend=u.onerror=()=>{if(musicEl)musicEl.volume=.28}}speechSynthesis.speak(u)}catch(e){}}
+  const up=()=>{if(curA===a)duck(false)};a.addEventListener('ended',up);duck(true);a.onerror=()=>{up();back()};const p=a.play();p&&p.catch&&p.catch(back)}catch(e){speakTTS(t,rate)}}
+function speakTTS(t,rate=.9){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=rate;duck(true);u.onend=u.onerror=()=>duck(false);speechSynthesis.speak(u)}catch(e){}}
 const canSpeak=true;
 let SOUND=true,MUSIC=true;try{SOUND=localStorage.getItem('khi-snd')!=='0';MUSIC=localStorage.getItem('khi-mus')!=='0'}catch(e){}
 /* All sounds are synthesised here into WAV files and played with <audio>,
@@ -451,46 +440,23 @@ const MK_HAPPY='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2L
 function playSrc(src,vol){if(!SOUND)return;try{const a=new Audio(src);a.volume=vol;const p=a.play();p&&p.catch(()=>{})}catch(e){}}
 const SFX={ok:c=>play('ok',c,.7),bad:()=>{play('bad',null,.35);setTimeout(()=>playSrc(MK_LAUGH,.9),150)},monkey:()=>playSrc(MK_HAPPY,.8),laugh:()=>playSrc(MK_LAUGH,.8),click:()=>play('click',null,.4),flip:()=>play('flip',null,.5),
  bonus:()=>{play('bonus',null,.7);setTimeout(()=>play('happy'),300)},win:()=>{play('win',null,.7);setTimeout(()=>play('cheer'),700)},happy:()=>play('happy'),chirp:()=>play('chirp',null,.8)};
-/* background music: a looping marimba tune with bass and shaker */
-let musicEl=null;
-function makeMusic(){const bpm=112,e=60/bpm/2,bars=8,o=buf(bars*8*e+0.01);
- const N=m=>440*Math.pow(2,(m-69)/12);
- const mar=(at,f,v=.35,len=.7)=>{const s=Math.floor(at*SR),n=Math.floor(len*SR);for(let i=0;i<n&&s+i<o.length;i++){const t=i/SR;o[s+i]+=v*(Math.sin(TAU*f*t)*Math.exp(-t*7)+.25*Math.sin(TAU*f*4*t)*Math.exp(-t*20))}};
- const bass=(at,f)=>{const s=Math.floor(at*SR),n=Math.floor(.5*SR);for(let i=0;i<n&&s+i<o.length;i++){const t=i/SR;o[s+i]+=.32*Math.sin(TAU*f*t)*Math.exp(-t*4)*Math.min(1,t*200)}};
- const shk=at=>{const s=Math.floor(at*SR),n=Math.floor(.06*SR);for(let i=0;i<n&&s+i<o.length;i++)o[s+i]+=(Math.random()*2-1)*.05*Math.exp(-i/SR*60)};
- const mel=[72,0,76,79,0,76,74,72, 74,0,76,0,72,69,0,67, 72,0,76,79,0,81,79,76, 74,76,74,72,0,72,0,0,
-            79,0,81,79,76,0,74,76, 72,0,69,72,0,74,0,0, 76,79,81,0,79,76,74,0, 72,74,72,69,0,72,0,0];
- const roots=[48,45,41,43,48,45,41,43];
- for(let i=0;i<bars*8;i++){const at=i*e;if(mel[i])mar(at,N(mel[i]));if(i%2)shk(at);if(i%4===0)bass(at,N(roots[Math.floor(i/8)]));if(i%8===4)mar(at,N(roots[Math.floor(i/8)]+24),.12,.4)}
- return toWav(o)}
-const YT='RXZiMZSkPeY';
-const useYT=!/(^|\.)claude\.(ai|site)$|claudeusercontent|anthropic/.test(location.hostname); // claude.ai pages can't embed YouTube; the standalone page can
-let ytBox=null,ytP=null,ytVol=70;
-if(useYT){try{const s0=document.createElement('script');s0.src='https://www.youtube.com/iframe_api';document.head.appendChild(s0)}catch(e){}}
-function ytNudgeCheck(){setTimeout(()=>{if(!ytBox||ytBox.classList.contains('hide'))return;let st=-1;try{st=ytP?.getPlayerState?.()}catch(e){}if(st!==1&&st!==3)ytBox.classList.add('nudge')},4000)}
-function ytMusic(on){
- if(on){
-  if(ytBox){ytBox.classList.remove('hide');try{ytP?.playVideo?.()}catch(e){}ytNudgeCheck();return}
-  ytBox=document.createElement('div');ytBox.className='yt';
-  ytBox.innerHTML=`<div id="ytp"></div><button type="button" aria-label="Hide music player">×</button><div class="ytn">${L('Bấm ▶ để bật nhạc','Tap ▶ to start the music','Touche ▶ pour lancer la musique')}</div>`;
-  ytBox.querySelector('button').addEventListener('click',()=>ytBox.classList.toggle('mini'));document.body.appendChild(ytBox);
-  const API=window.YT;
-  if(API&&API.Player){ytP=new API.Player('ytp',{videoId:YT,width:'100%',playerVars:{autoplay:1,loop:1,playlist:YT,controls:1,playsinline:1,rel:0},
-    events:{onReady:e=>{try{e.target.unMute();e.target.setVolume(ytVol);e.target.playVideo()}catch(_){}},
-            onStateChange:e=>{if(ytBox&&e.data===1){ytBox.classList.remove('nudge');if(innerWidth<=640&&!ytBox.dataset.min){ytBox.dataset.min=1;ytBox.classList.add('mini')}}}}});ytNudgeCheck()}
-  else ytBox.querySelector('#ytp').outerHTML=`<iframe src="https://www.youtube.com/embed/${YT}?autoplay=1&loop=1&playlist=${YT}&controls=1&playsinline=1" title="Music" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
- }
- else if(ytBox){try{ytP?.pauseVideo?.()}catch(e){}ytBox.classList.add('hide')}}
-function ytDuck(on){try{if(ytP?.setVolume)ytP.setVolume(on?18:ytVol)}catch(e){}}
-function music(on){if(useYT)return ytMusic(on&&SOUND&&MUSIC);try{if(on&&SOUND&&MUSIC){if(!musicEl){musicEl=new Audio(makeMusic());musicEl.loop=true;musicEl.volume=.28}const p=musicEl.play();p&&p.catch(()=>{})}else if(musicEl)musicEl.pause()}catch(e){}}
-/* start music on the first tap anywhere (browsers only allow sound after a tap) */
-/* Phones only count a tap as permission to play sound when the finger lifts, so listen for click/touchend, and keep trying until it plays. */
-let musicStarted=false;
-function kick(){if(musicStarted||!SOUND||!MUSIC)return;
- if(useYT){music(true);musicStarted=true;return}
- try{if(!musicEl){musicEl=new Audio(makeMusic());musicEl.loop=true;musicEl.volume=.28}
-  const p=musicEl.play();if(p&&p.then)p.then(()=>{musicStarted=true}).catch(()=>{});else musicStarted=true}catch(e){}}
+/* background music: one song per world, in the order of the sets (0 = jungle, 1 = ocean).
+   To add a world, add its song here. The songs are original, made for this game. */
+const SONGS=['music/jungle.mp3','music/island.mp3'],VOL=.45,LOW=.12;
+let musicEl=null,musicOf=-1,musicStarted=false,ducked=false,fadeT=null;
+const wantMusic=()=>SOUND&&MUSIC&&!document.hidden;
+function fadeTo(el,v,then){clearInterval(fadeT);const a=el.volume;let k=0;fadeT=setInterval(()=>{k++;el.volume=Math.max(0,Math.min(1,a+(v-a)*k/12));if(k>=12){clearInterval(fadeT);then&&then()}},35)}
+function duck(on){ducked=on;if(musicEl&&!musicEl.paused)fadeTo(musicEl,on?LOW:VOL)}
+function music(on){try{
+ if(!on||!wantMusic()){if(musicEl)musicEl.pause();return}
+ if(!musicEl){musicEl=new Audio();musicEl.loop=true}
+ const go=()=>{if(musicOf!==SET){musicOf=SET;musicEl.src=SONGS[SET]}musicEl.volume=ducked?LOW:VOL;const p=musicEl.play();if(p&&p.then)p.then(()=>{musicStarted=true;if(!wantMusic())musicEl.pause()}).catch(()=>{});else musicStarted=true};
+ if(musicOf!==SET&&!musicEl.paused)fadeTo(musicEl,0,go);else if(musicOf!==SET||musicEl.paused)go();
+}catch(e){}}
+/* browsers only allow sound after a tap, and phones only count it when the finger lifts, so keep trying until it plays */
+function kick(){if(!musicStarted)music(true)}
 for(const ev of ['click','touchend','keydown'])addEventListener(ev,kick,true);
+document.addEventListener('visibilitychange',()=>{if(musicStarted)music(!document.hidden)});
 function rain(n=28){const r=document.createElement('div');r.className='rain';r.innerHTML=Array.from({length:n},()=>`<svg viewBox="0 0 100 100" style="left:${Math.random()*100}%;animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.8}s"><use href="#banana"/></svg>`).join('');document.body.appendChild(r);setTimeout(()=>r.remove(),4200)}
 function floatTxt(el,txt){try{const b=el.getBoundingClientRect();const f=document.createElement('div');f.className='float';f.textContent=txt;f.style.left=(b.left+b.width/2-20)+'px';f.style.top=(b.top)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}catch(e){}}
 const sayBtn=t=>canSpeak?`<button class="say" data-say="${esc(t)}" type="button" aria-label="${L('Nghe phát âm','Listen','Écouter')}">▶ ${L('Nghe','Listen','Écouter')}</button>`:'';
@@ -532,7 +498,6 @@ function header(){
  b('mus','♫',MUSIC,MUSIC?L('Nhạc: bật','Music on','Musique : oui'):L('Nhạc: tắt','Music off','Musique : non'));
  b('snd',SOUND?'🔊':'🔇',SOUND,SOUND?L('Âm thanh: bật','Sound on','Son : oui'):L('Âm thanh: tắt','Sound off','Son : non'));
  document.body.classList.toggle('ocean',sea());document.body.classList.toggle('playing',!!S);
- document.getElementById('h1').textContent=sea()?L('Khỉ con ra đảo chuối','Monkey to Banana Island','Le singe et l’île aux bananes'):L('Khỉ con đi tìm chuối','Monkey and the banana','Le singe et la banane');
  document.getElementById('lang').innerHTML=['en','fr','vi'].map(l=>l===LANG?`<b>${l.toUpperCase()}</b>`:l.toUpperCase()).join('&nbsp;·&nbsp;');
  document.querySelector('#pBan span').textContent=P.bananas;
  const tb=document.getElementById('tabs'),wk=weakIds().length;
@@ -540,7 +505,7 @@ function header(){
  tb.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>setTab(x.dataset.t)));
 }
 function render(){S=null;trip++;header();window.scrollTo?.(0,0);({map:mapPage,worlds:worldsPage,words:wordsPage,practice:practicePage,me:mePage})[TAB]();snap()}
-function chooseSet(s){SET=s;VZ=null;try{localStorage.setItem('khi-set',SET)}catch(e){}}
+function chooseSet(s){SET=s;VZ=null;try{localStorage.setItem('khi-set',SET)}catch(e){}if(musicStarted)music(true)}
 
 /* ---------- map page: one area per screen ---------- */
 const zoneById=id=>ZONES.find(z=>z.id===id);
@@ -734,7 +699,6 @@ function mePage(){
     <li>${L('Đúng ngay lần đầu càng nhiều thì càng nhiều sao: 60% được 2 sao, 90% được 3 sao.','More right on the first try means more stars: 60% earns 2 stars, 90% earns 3.','Plus tu réussis du premier coup, plus tu gagnes d’étoiles : 60 % pour 2, 90 % pour 3.')}</li>
     <li>${L('Cuối mỗi khu là bài kiểm tra tất cả các từ. Qua được thì khỉ con sang khu tiếp theo.','Each area ends with a test of all its words. Pass it and the monkey moves on to the next area.','Chaque zone finit par un test de tous ses mots. Réussis-le et le singe passe à la zone suivante.')}</li>
    </ol></details>
-  ${useYT?'':`<p style="text-align:center;font-size:14px;color:var(--soft)">${L('Trang này phát nhạc rừng tự tạo. Bài nhạc YouTube của bạn ở đây:','This page plays its own jungle music. Your YouTube song is here:','Cette page joue sa propre musique de jungle. Ta chanson YouTube est ici :')} <a href="https://www.youtube.com/watch?v=${YT}">YouTube</a></p>`}
   <div class="row" style="justify-content:center"><button class="ghost" id="reset" type="button">${L('Bắt đầu lại từ đầu','Start over from the beginning','Tout recommencer depuis le début')}</button></div></div>`;
  app.querySelector('#reset').addEventListener('click',confirmReset);
 }
