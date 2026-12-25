@@ -1007,5 +1007,13 @@ boot(window.claude?.hot?.data??{});
 try{window.claude?.hot?.ready?.(d=>{if(d&&d.S&&d.S.mode&&!S){S=d.S;draw()}})}catch(e){}
 </script>
 <script data-goatcounter="https://daisyvibecode.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+/* Dear 2027: count active play time; the planner (same site) adds it to French study hours */
+(function(){const K='dear2027-french-ms';let last=Date.now(),seen=Date.now();
+const poke=()=>{seen=Date.now()};for(const ev of ['pointerdown','keydown','touchstart','scroll'])addEventListener(ev,poke,{capture:true,passive:true});
+function tick(){const now=Date.now(),d=Math.min(now-last,30000);last=now;
+ if(!document.hidden&&now-seen<120000&&d>0){try{localStorage.setItem(K,String((+localStorage.getItem(K)||0)+d))}catch(e){}}}
+setInterval(tick,15000);document.addEventListener('visibilitychange',()=>{if(document.hidden)tick();else last=Date.now()});addEventListener('pagehide',tick);})();
+</script>
 </body>
 </html>
