@@ -196,7 +196,7 @@ body.ocean{--bg:light-dark(#e3f4fa,#0b1c2a);--ink:light-dark(#0f2b3d,#e4f3fa);--
 /* worlds, words, practice, progress */
 .worlds{display:grid;grid-template-columns:1fr 1fr;gap:16px}.world{border-radius:24px;overflow:hidden;color:#fff;background:linear-gradient(180deg,#14401f,#2f7d3f)}.world.w1{background:linear-gradient(180deg,#0c4a68,#0f6a8a)}
 .world .scene{width:100%;height:auto;display:block}.world .in{padding:14px 18px 20px}.world h2{font-size:28px}.world p{margin:6px 0 12px}.world small{display:block;margin:4px 0 12px;font-weight:700}
-.pracs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.prac{display:flex;flex-direction:column;align-items:flex-start}.prac .ic{font-size:36px;line-height:1.2}.prac h3{font-size:22px}.prac p{color:var(--soft);flex:1;margin:8px 0 14px}
+.pracs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.prac{display:flex;flex-direction:column;align-items:flex-start}.prac .ic{font-size:36px;line-height:1.2}.prac h3{font-size:22px}.prac p{color:var(--soft);flex:1;margin:8px 0 14px}
 .btn:disabled{opacity:.45;cursor:default}
 @media(max-width:640px){.worlds,.pracs{grid-template-columns:1fr}.world .scene{max-height:190px}}
 .find{width:100%;font:600 16px Nunito,sans-serif;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;margin-bottom:12px}
@@ -694,11 +694,9 @@ function practicePage(){
  const c=(id,ic,t,d,on)=>`<section class="card prac"><span class="ic" aria-hidden="true">${ic}</span><h3 class="ttl">${t}</h3><p>${d}</p><button type="button" class="btn" id="${id}" ${on?'':'disabled'}>${L('Bắt đầu','Start','Commencer')}</button></section>`;
  app.innerHTML=`<div class="wrap"><h2 class="ttl pg">${L('Luyện tập','Practice','S’exercer')}</h2><div class="pracs">
   ${c('weak','🎯',L('Từ hay sai','Tricky words','Mots difficiles'),wk?L(`${wk} từ bạn từng trả lời sai.`,`${wk} ${wk>1?'words':'word'} you missed before.`,`${wk} mot${wk>1?'s':''} déjà raté${wk>1?'s':''}.`):L('Chưa có từ nào sai.','Nothing to review right now.','Rien à revoir pour l’instant.'),wk)}
-  ${c('mix','🎲',L('Trộn 10 từ','Mix of 10','Mélange de 10'),n?L('10 từ bất kỳ bạn đã học, để xem còn nhớ không.','10 random words you have learned, to see if they stuck.','10 mots appris au hasard, pour vérifier ta mémoire.'):no,n)}
-  ${c('wrt','✍️',L('Tự đặt câu','Write sentences','Écrire des phrases'),n?L('Viết câu với 5 từ bạn đã học.','Write a sentence with 5 words you have learned.','Écris une phrase avec 5 mots appris.'):no,n)}</div></div>`;
+  ${c('mix','🎲',L('Trộn 10 từ','Mix of 10','Mélange de 10'),n?L('10 từ bất kỳ bạn đã học, để xem còn nhớ không.','10 random words you have learned, to see if they stuck.','10 mots appris au hasard, pour vérifier ta mémoire.'):no,n)}</div></div>`;
  app.querySelector('#weak').addEventListener('click',startWeak);
  app.querySelector('#mix').addEventListener('click',()=>{startTest(shuffle(known).slice(0,10));});
- app.querySelector('#wrt').addEventListener('click',()=>startWrite(shuffle(known).slice(0,5)));
 }
 function mePage(){
  const m=mastered(),N=SETW[SET].length,all=setS(),got=all.reduce((a,s)=>a+(P.done[s.key]?stars(s.key)||1:0),0);
@@ -943,22 +941,6 @@ function startTest(ids){
  S={key:null,test:true,boss:true,weak:false,mode:'quiz',title:L('Kiểm tra chặng','Stage test','Test de l’étape'),zone:null,ids:ids.slice(),card:0,queue:shuffle(ids).map(id=>({id,need:1,k:1})),total:ids.length,doneN:0,first:{},missed:[],cur:null,ans:null,qn:0,log:[]};
  draw();
 }
-function startWrite(ids){
- S=null;SFX.flip();
- app.innerHTML=`<div class="wrap"><div class="card"><h2 class="ttl" style="font-size:30px">${L('Tự đặt câu','Write your own sentences','Écris tes propres phrases')}</h2>
-  <p style="color:var(--soft)">${L('Viết một câu tiếng Pháp có dùng mỗi từ. Trò chơi kiểm tra bạn đã dùng đúng từ và câu đủ dài; nó không chấm ngữ pháp, nên hãy so với câu mẫu.','Write a French sentence using each word. The game checks that you used the word and wrote a full sentence; it can’t check grammar, so compare with the example.','Écris une phrase en français avec chaque mot. Le jeu vérifie que tu as utilisé le mot et écrit une vraie phrase ; il ne corrige pas la grammaire, alors compare avec l’exemple.')}</p>
-  <ol class="list write">${ids.map(id=>{const x=W[id];return `<li data-id="${id}"><div><b>${esc(x.w)}</b> = ${esc(x.m)} ${sayBtn(x.clean)}</div><textarea spellcheck="false" placeholder="${L('Câu của bạn…','Your sentence…','Ta phrase…')}"></textarea><div class="row" style="margin-top:0"><button type="button" class="btn chk">${L('Kiểm tra','Check','Vérifier')}</button><span class="res"></span></div></li>`}).join('')}</ol>
-  <div class="row" style="justify-content:center"><button class="btn" id="map">${TAB==='map'?L('Về bản đồ','Back to map','Retour à la carte'):tabName(TAB)}</button></div></div></div>`;
- app.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>speak(b.dataset.say)));
- app.querySelectorAll('.write li').forEach(li=>{const x=W[+li.dataset.id];li.querySelector('.chk').addEventListener('click',()=>{
-  const t=li.querySelector('textarea').value.trim(),n=norm(t),words=n.split(' ').filter(Boolean);
-  const used=x.alts.some(a=>{const k=norm(a).replace(/^(le|la|les|l'|un|une|des|se|s')\s*/,'');return k&&n.includes(k.split(' ')[0].slice(0,Math.max(4,k.split(' ')[0].length-2)))});
-  const r=li.querySelector('.res');
-  if(!used){r.innerHTML=`❌ ${L('Câu chưa có từ','Your sentence doesn’t use','Ta phrase n’utilise pas')} <b>${esc(x.clean)}</b>.`;SFX.laugh()}
-  else if(words.length<4){r.innerHTML=`🟡 ${L('Hãy viết câu dài hơn (ít nhất 4 từ).','Make it a full sentence (at least 4 words).','Fais une phrase complète (au moins 4 mots).')}`}
-  else{r.innerHTML=`✅ ${L('Tốt lắm! Câu mẫu','Nice! Example','Bien ! Exemple')}: <i>${esc(x.fr.split('\n')[0])}</i>`;SFX.ok(3);speak(x.clean)}})});
- app.querySelector('#map').addEventListener('click',render);
-}
 /* monkeys burst out of the screen and the monkey cheers in French */
 const BRAVO=['Bravo ! Tu as réussi l’étape !','Félicitations ! Le singe est fier de toi !','Super ! Continue comme ça !','Génial ! Tu as réussi le test !','Excellent travail ! Bravo !'];
 function monkeyBurst(k){
@@ -994,14 +976,13 @@ function finish(){
   ${S.boss&&!S.test&&!allDone&&sea()&&nz?`<p>${L(`Đường tới ${nz.tv} đã mở.`,`The way to the ${nz.te} is open.`,`La route vers ${nz.tf} est ouverte.`)}</p>`:S.boss&&!S.test&&!allDone&&!sea()?`<p>${L('Cửa vào '+esc(ZONES[ZONES.indexOf(z)+1]?.name||'')+' đã mở.','The way to the '+esc(ZONES[ZONES.indexOf(z)+1]?.name||'')+' is open.','Le chemin vers la '+esc(ZONES[ZONES.indexOf(z)+1]?.name||'')+' est ouvert.')}</p>`:''}
   ${missed.length?`<h3 class="ttl" style="font-size:20px;margin-top:10px">${L('Những từ bạn đã sai (đã được đưa vào mục ôn tập)','Words you missed (added to your review list)','Mots ratés (ajoutés à ta liste de révision)')}</h3><ul class="list">${missed.map(x=>`<li><b>${esc(x.w)}</b> = ${esc(x.m)}</li>`).join('')}</ul>`:`<p>${L('Không sai từ nào. Tuyệt vời!','No mistakes. Amazing!','Aucune erreur. Incroyable !')}</p>`}
   <div class="row" style="justify-content:center">
-   ${ids.length?`<button class="ghost" id="tst">${L('Kiểm tra lại các từ này','Test me on these words','Me tester sur ces mots')}</button><button class="ghost" id="wr">${L('Tự đặt câu','Write my own sentences','Écrire mes phrases')}</button>`:''}
+   ${ids.length?`<button class="ghost" id="tst">${L('Kiểm tra lại các từ này','Test me on these words','Me tester sur ces mots')}</button>`:''}
    <button class="${daily?'btn':'ghost'}" id="map">${TAB==='map'?L('Về bản đồ','Back to map','Retour à la carte'):tabName(TAB)}</button>
    ${!daily&&(nk||home)?`<button class="btn" id="nx">${!nk?(sea()?L('Lên đảo chuối','Land on Banana Island','Débarquer sur l’île'):L('Tới lấy chuối','Go get the bananas','Va chercher les bananes')):L('Đi tiếp','Continue the journey','Continuer le voyage')} →</button>`:''}
   </div>
   ${log.length?`<details class="rev" style="text-align:left;margin-top:16px"><summary class="ttl" style="font-size:20px;cursor:pointer">${L('Xem lại câu trả lời','Review my answers','Revoir mes réponses')} (${log.filter(a=>a.ok).length}/${log.length} ✓)</summary><ul class="list">${log.map(a=>`<li class="${a.ok?'ok':'no'}">${a.ok?'✅':'❌'} <b>${esc(W[a.id].w)}</b> · ${L('Bạn trả lời','You answered','Ta réponse')}: <i>${esc(a.you||'—')}</i>${a.ok?'':` · ${L('Đáp án','Answer','Réponse')}: <b class="r">${esc(a.right)}</b>`}</li>`).join('')}</ul></details>`:''}
  </div></div>`;
  app.querySelector('#tst')?.addEventListener('click',()=>startTest(ids));
- app.querySelector('#wr')?.addEventListener('click',()=>startWrite(ids));
  app.querySelector('#map').addEventListener('click',render);
  app.querySelector('#nx')?.addEventListener('click',()=>moveOn(from));
  app.querySelector('#nx,#map').focus();
