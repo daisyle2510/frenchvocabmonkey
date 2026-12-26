@@ -1,0 +1,19 @@
+/* grammar page */
+.gday{margin:0 0 12px}.gmore{justify-content:center}
+.gl{position:absolute;top:64px;left:50%;transform:translateX(-50%);width:112px;font:800 12px/1.2 Nunito,sans-serif;background:rgba(10,30,20,.7);color:#fff;border-radius:10px;padding:4px 6px;text-align:center;overflow-wrap:anywhere}
+.gs{display:block;font-size:13px;line-height:1.1}.gs i{font-style:normal;color:rgba(255,255,255,.35)}.gs i.on{color:#ffd23f}
+@media(max-width:560px){.gl{width:102px;font-size:11.5px}}
+/* lesson */
+.gles h2{font-size:28px;margin-bottom:8px}.gles b.fr,.grule b.fr,.list b.fr{color:light-dark(#1f7a40,#8fe0a6);font-weight:800}
+.ocean .gles b.fr,.ocean .grule b.fr,.ocean .list b.fr{color:light-dark(#0f6380,#8fd6f0)}
+.gw{color:var(--soft);margin:8px 0}.grules{margin:12px 0;padding-left:22px;display:grid;gap:10px}
+.gexs{display:grid;gap:8px;margin:14px 0}.gexs .ex{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:12px;padding:10px 12px}.gexs em{display:block;font-style:normal;color:var(--soft)}.gexs .say{flex:none}
+.gtrap{background:light-dark(#fff4d1,#46390f);border-radius:12px;padding:10px 14px;margin:12px 0}
+.gmod{max-height:82vh;overflow:auto}.tq>.row .stars i{color:var(--line)}.tq>.row .stars i.on{color:#f0ad00}.tq>.row .stars{font-size:22px}
+/* exercises */
+.gopts{grid-template-columns:1fr}.gmean{margin:6px 0 14px;color:var(--soft);font-size:15px}.gmean summary{cursor:pointer;font-weight:700;padding:6px 0}
+.gerr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:20px;margin:10px 0 14px}.gerr button{min-height:44px;padding:6px 10px;background:var(--bg);border:2px solid var(--line);font-weight:700;border-radius:12px}.gerr button:hover:not(:disabled){border-color:var(--leaf)}
+.gerr .bad{background:#fbe0dc;border-color:var(--bad);color:#5a1710;text-decoration:line-through}.gerr .miss{border-style:dashed;border-color:var(--bad)}
+.grule{margin-top:10px;font-size:15px}.gsn{font-weight:600;font-size:17px}.gsn b.fr{text-decoration:underline;text-underline-offset:3px}
+#gchk:disabled{opacity:.45;cursor:default}.glink{background:none;padding:4px 0;font-weight:800;text-align:left}
+@media(max-width:640px){#tabs button{flex:1 1 auto;padding:5px 1px}}
