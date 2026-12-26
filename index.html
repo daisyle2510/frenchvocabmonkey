@@ -208,6 +208,7 @@ body.ocean{--bg:light-dark(#e3f4fa,#0b1c2a);--ink:light-dark(#0f2b3d,#e4f3fa);--
 @media(prefers-reduced-motion:reduce){.scene2 *,.frame{animation:none!important}}
 </style>
 <link rel="stylesheet" href="tcf/town.css?v=13">
+<link rel="stylesheet" href="daily/daily.css?v=14">
 <link rel="stylesheet" href="grammar/gram.css?v=15">
 </head>
 <body>
@@ -268,14 +269,16 @@ body.ocean{--bg:light-dark(#e3f4fa,#0b1c2a);--ink:light-dark(#0f2b3d,#e4f3fa);--
 <nav id="tabs" aria-label="Pages"></nav>
 
 <main id="app"></main>
-<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 70px">Version 15 · Dec 26</p>
+<p style="text-align:center;font-size:12px;opacity:.6;margin:0 0 70px">Version 16 · Dec 26</p>
 
 <div class="modal hide" id="modal"><div class="card" id="modalBody"></div></div>
 
 <script src="tcf/listening.js?v=13"></script>
 <script src="tcf/reading.js?v=13"></script>
 <script src="tcf/tasks.js?v=13"></script>
-<script src="tcf/town.js?v=13"></script>
+<script src="tcf/town.js?v=16"></script>
+<script src="daily/words.js?v=14"></script>
+<script src="daily/daily.js?v=14"></script>
 <script src="grammar/lessons.js?v=15"></script>
 <script src="grammar/gram.js?v=15"></script>
 <script>
@@ -296,7 +299,7 @@ const ZONES=[
  {id:'OC',set:1,nv:'Biển bão',ne:'Stormy sea',nf:'Mer agitée',av:'vùng biển bão',ae:'on the stormy sea',af:'sur la mer agitée',tv:'vùng biển bão',te:'stormy sea',tf:'la mer agitée',df:'De grosses vagues, tiens bon',lv:['C1'],part:1,label:'C1',color:'#30466b',dv:'Sóng to gió lớn, giữ vững tay lái',de:'Big waves, hold on tight'},
  {id:'OD',set:1,nv:'Vịnh đảo chuối',ne:'Banana Island bay',nf:'Baie de l’île aux bananes',av:'vịnh đảo chuối',ae:'in the bay of Banana Island',af:'dans la baie de l’île aux bananes',tv:'vịnh đảo chuối',te:'bay of Banana Island',tf:'la baie de l’île aux bananes',df:'Terre en vue !',lv:['C2'],label:'C2',color:'#0b7566',dv:'Thấy đất liền rồi!',de:'Land ahead!'}];
 /* two word sets share the page: 0 = jungle (first 336 words), 1 = ocean. Word ids never change, so saved progress stays valid. */
-const OCEAN_FROM=336;
+const OCEAN_FROM=336,MINE_FROM=486;
 let SET=0;try{SET=localStorage.getItem('khi-set')==='1'?1:0}catch(e){}
 const sea=()=>SET===1;
 let LANG='en';try{LANG=localStorage.getItem('khi-lang3')||'en'}catch(e){}
@@ -305,6 +308,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').re
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function mkSent(fr){if(!fr)return null;let t=fr.split('\n')[0].split(' / ')[0].replace(/^[A-D]\.\s*/,'').replace(/\([^)]*\)/g,'').replace(/…/g,'').replace(/\s+/g,' ').trim();
  t=t.replace(/^[,;:\s]+/,'');t=t.replace(/[«»]/g,' ').trim();const tk=t.split(/\s+/).filter(Boolean);return tk.length>=4&&tk.length<=13?tk:null}
+RAW.push(...MORE); // the player's own mistakes: ids 486 and up
 const W=RAW.map(([w,l,m,e,b,men,ven],id)=>{
  const [fr,vi]=e.split(/\n?→\s*/);
  const tags=[...w.matchAll(/\((v|n|adj|e)\)/g)].map(x=>x[1]);
@@ -312,7 +316,7 @@ const W=RAW.map(([w,l,m,e,b,men,ven],id)=>{
  const alts=clean.split(/\s*\/\s*/).flatMap(a=>[a.replace(/\s*\([^)]*\)/g,''),a.replace(/[()]/g,'')]).map(a=>a.trim()).filter(Boolean);
  return {id,w,clean,lv:l,mV:m,mE:men,m:men,fr:(fr||'').trim(),vV:(vi||'').trim(),vE:ven,vi:ven,b,tags,alts:[...new Set(alts)]};
 });
-const ART=/^(le|la|les|un|une|des|se|s'|l')\s*/;
+const ART=/^(?:(?:le|la|les|un|une|des|se)\s+|[sl]'\s*)/;
 const keyOf=s=>norm(s).replace(ART,'').replace(/^(le|la|les) /,'');
 W.forEach(x=>{x.keys=new Set(x.alts.map(keyOf));
  x.typeable=x.alts.length>0&&x.alts[0].split(' ').length<=3&&x.alts[0].length<=22;
@@ -343,8 +347,8 @@ function findCloze(x){
 }
 const STAGE=10;
 const STAGES=[];
-W.forEach(x=>{x.set=x.id>=OCEAN_FROM?1:0});
-const SETW=[0,1].map(s=>W.filter(x=>x.set===s));
+W.forEach(x=>{x.set=x.id>=MINE_FROM?2:x.id>=OCEAN_FROM?1:0});
+const SETW=[0,1,2].map(s=>W.filter(x=>x.set===s));
 ZONES.forEach(z=>{
  z.set=z.set||0;let ids=SETW[z.set].filter(x=>z.lv.includes(x.lv)).map(x=>x.id);
  if(z.part!=null){const h=Math.ceil(ids.length/2);ids=z.part?ids.slice(h):ids.slice(0,h)}
@@ -354,10 +358,12 @@ ZONES.forEach(z=>{
   const st={key:z.id+'-'+(i+1),zone:z.id,n:i+1,ids:ids.slice(a,b)};z.stages.push(st);STAGES.push(st)}
  z.boss={key:z.id+'-boss',zone:z.id,boss:true,ids};STAGES.push(z.boss);
 });
+/* set 2 has no map: its words are taught on the Today page, but it needs a home for wrong answers and the word book */
+const MZ={id:'MX',set:2,color:'#8a5cc2',ids:SETW[2].map(x=>x.id)};MZ.ids.forEach(id=>{W[id].zone=MZ});
 const setZ=()=>ZONES.filter(z=>z.set===SET),setS=()=>STAGES.filter(s=>ZONES.find(z=>z.id===s.zone).set===SET);
 const byKey=Object.fromEntries(STAGES.map(s=>[s.key,s]));
 W.forEach(x=>{x.sent=mkSent(x.fr)});
-function applyLang(){W.forEach(x=>{x.m=LANG==='vi'?x.mV:(x.mE||x.mV);x.vi=LANG==='vi'?x.vV:(x.vE||x.vV)});ZONES.forEach(z=>{z.name=L(z.nv,z.ne,z.nf);z.desc=L(z.dv,z.de,z.df);if(z.part!=null)z.label='C1 · '+L('phần ','part ','partie ')+(z.part+1)});document.documentElement.lang=LANG}
+function applyLang(){W.forEach(x=>{x.m=LANG==='vi'?x.mV:(x.mE||x.mV);x.vi=LANG==='vi'?x.vV:(x.vE||x.vV)});MZ.name=L('Lỗi sai của tôi','My mistakes','Mes erreurs');ZONES.forEach(z=>{z.name=L(z.nv,z.ne,z.nf);z.desc=L(z.dv,z.de,z.df);if(z.part!=null)z.label='C1 · '+L('phần ','part ','partie ')+(z.part+1)});document.documentElement.lang=LANG}
 applyLang();
 document.getElementById('snd').addEventListener('click',()=>{SOUND=!SOUND;try{localStorage.setItem('khi-snd',SOUND?'1':'0')}catch(e){}header();music(SOUND);SFX.chirp()});
 document.getElementById('mus').addEventListener('click',()=>{MUSIC=!MUSIC;try{localStorage.setItem('khi-mus',MUSIC?'1':'0')}catch(e){}header();music(MUSIC)});
@@ -381,7 +387,7 @@ function save(){P.t=Date.now();try{localStorage.setItem(LS,JSON.stringify(P))}ca
 }catch(e){}})();
 const ws=id=>P.w[id]||(P.w[id]={r:0,x:0,m:0});
 const mastered=(s=SET)=>SETW[s].filter(x=>P.w[x.id]?.m).length;
-const weakIds=()=>Object.entries(P.w).filter(([k,v])=>v.weak).map(([k])=>+k).filter(id=>W[id]?.set===SET);
+const weakIds=()=>Object.entries(P.w).filter(([k,v])=>v.weak).map(([k])=>+k).filter(id=>W[id]&&(W[id].set===SET||W[id].set===2));
 function unlocked(){ // first not-done stage in order
  for(const s of setS()) if(!P.done[s.key]) return s.key; return null}
 function isOpen(key){const cur=unlocked();if(!cur)return true;return STAGES.indexOf(byKey[key])<=STAGES.indexOf(byKey[cur])}
@@ -490,13 +496,13 @@ function distract(x,field){
 }
 
 /* ---------- pages ---------- */
-const TABS=['map','worlds','town','gram','words','practice','me'];
+const TABS=['today','map','worlds','town','gram','words','practice','me'];
 let TAB=hashTab();
 let VZ=null;      // zone shown on the map (null = where the monkey is)
 let trip=0;       // changes whenever the monkey's walk must stop
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tabName=t=>({map:L('Bản đồ','Map','Carte'),worlds:L('Thế giới','Worlds','Mondes'),town:L('Cộng đồng','Community','Village'),gram:L('Ngữ pháp','Grammar','Grammaire'),words:L('Từ vựng','Words','Mots'),practice:L('Luyện tập','Practice','S’exercer'),me:L('Tiến độ','Progress','Progrès')})[t];
-const ICON={map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',worlds:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',town:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',gram:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/>',words:'<path d="M4 4h11a3 3 0 0 1 3 3v14H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/>',practice:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13 7l4 4"/>',me:'<path d="M5 21V12M12 21V4M19 21V9"/>'};
+const tabName=t=>({today:L('Hôm nay','Today','Aujourd’hui'),map:L('Bản đồ','Map','Carte'),worlds:L('Thế giới','Worlds','Mondes'),town:L('Cộng đồng','Community','Village'),gram:L('Ngữ pháp','Grammar','Grammaire'),words:L('Từ vựng','Words','Mots'),practice:L('Luyện tập','Practice','S’exercer'),me:L('Tiến độ','Progress','Progrès')})[t];
+const ICON={today:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',worlds:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',town:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',gram:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/>',words:'<path d="M4 4h11a3 3 0 0 1 3 3v14H7a3 3 0 0 1-3-3z"/><path d="M8 9h6M8 13h6"/>',practice:'<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13 7l4 4"/>',me:'<path d="M5 21V12M12 21V4M19 21V9"/>'};
 function setTab(t){TAB=t;TV=null;VZ=null;closeModal();try{history.pushState(null,'','#'+t)}catch(e){}SFX.flip();render()}
 addEventListener('popstate',()=>{TAB=hashTab();VZ=null;closeModal();render()});
 function header(){
@@ -511,7 +517,7 @@ function header(){
  tb.innerHTML=TABS.map(t=>`<button type="button" data-t="${t}" ${t===TAB?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t]}</svg><span>${tabName(t)}</span>${t==='practice'&&wk?`<i>${wk}</i>`:''}</button>`).join('');
  tb.querySelectorAll('button').forEach(x=>x.addEventListener('click',()=>setTab(x.dataset.t)));
 }
-function render(){S=null;trip++;tcfStop();setQuiet(TAB==='town'&&!!TV);header();window.scrollTo?.(0,0);({map:mapPage,worlds:worldsPage,town:townPage,gram:gramPage,words:wordsPage,practice:practicePage,me:mePage})[TAB]();snap()}
+function render(){S=null;trip++;tcfStop();setQuiet(TAB==='town'&&!!TV);header();window.scrollTo?.(0,0);({today:todayPage,map:mapPage,worlds:worldsPage,town:townPage,gram:gramPage,words:wordsPage,practice:practicePage,me:mePage})[TAB]();snap()}
 function chooseSet(s){SET=s;VZ=null;try{localStorage.setItem('khi-set',SET)}catch(e){}if(musicStarted)music(true)}
 
 /* ---------- map page: one area per screen ---------- */
@@ -579,7 +585,7 @@ function mapPage(slide){
  const w=Math.min(900,innerWidth>640?document.documentElement.clientWidth-32:document.documentElement.clientWidth-16),sc=sceneHtml(z,w);GEO=sc.g;
  const learned=z.ids.filter(id=>P.w[id]?.m).length,open=isOpen(z.stages[0].key);
  app.innerHTML=`<div class="mapw">
-  <div class="areas" role="group" aria-label="${L('Các khu vực','Areas','Zones')}">${zs.map(q=>`<button type="button" data-z="${q.id}" aria-pressed="${q===z}">${P.done[q.boss.key]?'✓ ':isOpen(q.stages[0].key)?'':'🔒 '}${esc(q.label)}</button>`).join('')}</div>
+  <div class="areas" role="group" aria-label="${L('Các khu vực','Areas','Zones')}"><button type="button" id="wd">🌍 ${tabName('worlds')}</button>${zs.map(q=>`<button type="button" data-z="${q.id}" aria-pressed="${q===z}">${P.done[q.boss.key]?'✓ ':isOpen(q.stages[0].key)?'':'🔒 '}${esc(q.label)}</button>`).join('')}</div>
   <div class="frame ${slide||''}">
    <div class="sign"><b>${esc(z.name)}</b><small>${esc(z.label)} · ${learned}/${z.ids.length} ${L('từ đã thuộc','words learned','mots appris')}</small></div>${sc.html}
    ${i?`<button type="button" class="arrow l" data-z="${zs[i-1].id}" aria-label="${L('Khu trước','Previous area','Zone précédente')}">‹</button>`:''}${i<zs.length-1?`<button type="button" class="arrow r" data-z="${zs[i+1].id}" aria-label="${L('Khu sau','Next area','Zone suivante')}">›</button>`:''}
@@ -587,7 +593,8 @@ function mapPage(slide){
   <div class="dock"><div>${cur?`<b>${L('Tiếp theo','Next','Ensuite')}: ${esc(cz.name)} · ${cs.boss?L('kiểm tra','level test','test de niveau'):L('chặng ','stage ','étape ')+cs.n}</b><small>${open?L('Bấm vào một chặng để khỉ con đi tới đó.','Tap a stop and the monkey goes there.','Touche une étape et le singe y va.'):L('Khu này mở khi bạn qua khu trước.','This area opens when you pass the one before it.','Cette zone s’ouvre quand tu réussis la précédente.')}</small>`:`<b>${L('Khỉ con đã có chuối!','The monkey got the bananas!','Le singe a ses bananes !')}</b><small>${L('Chơi lại chặng nào cũng được để lấy đủ 3 sao.','Replay any stage to collect all 3 stars.','Rejoue une étape pour avoir les 3 étoiles.')}</small>`}</div>
    ${cur?`<button type="button" class="btn" id="go">${L('Đi thôi!','Let’s go!','C’est parti !')}</button>`:''}</div></div>`;
  const show=id=>{const j=zs.findIndex(q=>q.id===id);if(j<0||zs[j]===z)return;trip++;VZ=id;SFX.flip();mapPage(j>i?'fromR':'fromL')};
- app.querySelectorAll('.areas button,.arrow').forEach(b=>b.addEventListener('click',()=>show(b.dataset.z)));
+ app.querySelector('#wd').addEventListener('click',()=>setTab('worlds'));
+ app.querySelectorAll('.areas [data-z],.arrow').forEach(b=>b.addEventListener('click',()=>show(b.dataset.z)));
  app.querySelectorAll('.stop').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;
   if(isOpen(k))return travel(k,()=>stageCard(k));
   b.animate([{translate:'0'},{translate:'-7px'},{translate:'7px'},{translate:'0'}],{duration:260});SFX.click();
@@ -668,13 +675,13 @@ function worldsPage(){
 }
 let WF={z:null,f:'all',q:''};
 function wordsPage(){
- const zs=setZ();if(!zs.some(z=>z.id===WF.z))WF.z=byKey[monkeyKey()].zone;
+ const zs=[...setZ(),MZ];if(!zs.some(z=>z.id===WF.z))WF.z=byKey[monkeyKey()].zone;
  const fs=[['all',L('Tất cả','All','Tous')],['ok',L('Đã thuộc','Learned','Appris')],['weak',L('Hay sai','Tricky','Difficiles')],['new',L('Chưa học','Not learned yet','À apprendre')]];
  app.innerHTML=`<div class="wrap"><h2 class="ttl pg">${L('Sổ từ vựng','Word book','Carnet de mots')}</h2>
   <input id="wq" class="find" type="search" value="${esc(WF.q)}" placeholder="${L('Tìm trong cả thế giới này…','Search all words in this world…','Chercher dans tout ce monde…')}" aria-label="${L('Tìm từ','Search words','Chercher un mot')}">
   <div class="areas" id="wz">${zs.map(z=>`<button type="button" data-z="${z.id}" aria-pressed="${z.id===WF.z}">${esc(z.name)}</button>`).join('')}</div>
   <div class="areas sm" id="wf">${fs.map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k===WF.f}">${n}</button>`).join('')}</div><div id="wl"></div></div>`;
- const list=()=>{const q=norm(WF.q),pool=q?SETW[SET]:zoneById(WF.z).ids.map(i=>W[i]);
+ const list=()=>{const q=norm(WF.q),pool=q?[...SETW[SET],...SETW[2]]:zs.find(z=>z.id===WF.z).ids.map(i=>W[i]);
   const r=pool.filter(x=>{const w=P.w[x.id]||{};return(!q||norm(x.w+' '+x.m).includes(q))&&(WF.f==='all'||(WF.f==='ok'?w.m:WF.f==='weak'?w.weak:!w.m))});
   const el=app.querySelector('#wl');el.innerHTML=`<p class="cnt">${r.length} ${L('từ','words','mots')}</p>`+(r.length?`<ul class="book">${r.map(x=>{const w=P.w[x.id]||{};return `<li><span class="st ${w.weak?'weak':w.m?'ok':''}" title="${w.weak?fs[2][1]:w.m?fs[1][1]:fs[3][1]}">${w.weak?'!':w.m?'✓':''}</span><div><b>${esc(x.w)}</b> <span class="tag">${esc(x.lv)}</span><br>${esc(x.m)}</div>${sayBtn(x.clean)}</li>`}).join('')}</ul>`:`<p>${L('Không có từ nào ở đây.','No words here.','Aucun mot ici.')}</p>`);
   el.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>speak(b.dataset.say)))};
@@ -683,7 +690,7 @@ function wordsPage(){
  app.querySelectorAll('#wf button').forEach(b=>b.addEventListener('click',()=>{WF.f=b.dataset.f;wordsPage()}));list();
 }
 function practicePage(){
- const wk=weakIds().length,known=SETW[SET].filter(x=>P.w[x.id]?.m).map(x=>x.id),n=known.length,no=L('Qua một chặng trước đã.','Clear a stage first.','Termine d’abord une étape.');
+ const wk=weakIds().length,known=[...SETW[SET],...SETW[2]].filter(x=>P.w[x.id]?.m).map(x=>x.id),n=known.length,no=L('Qua một chặng trước đã.','Clear a stage first.','Termine d’abord une étape.');
  const c=(id,ic,t,d,on)=>`<section class="card prac"><span class="ic" aria-hidden="true">${ic}</span><h3 class="ttl">${t}</h3><p>${d}</p><button type="button" class="btn" id="${id}" ${on?'':'disabled'}>${L('Bắt đầu','Start','Commencer')}</button></section>`;
  app.innerHTML=`<div class="wrap"><h2 class="ttl pg">${L('Luyện tập','Practice','S’exercer')}</h2><div class="pracs">
   ${c('weak','🎯',L('Từ hay sai','Tricky words','Mots difficiles'),wk?L(`${wk} từ bạn từng trả lời sai.`,`${wk} ${wk>1?'words':'word'} you missed before.`,`${wk} mot${wk>1?'s':''} déjà raté${wk>1?'s':''}.`):L('Chưa có từ nào sai.','Nothing to review right now.','Rien à revoir pour l’instant.'),wk)}
@@ -738,7 +745,7 @@ function seaScene(pct){
 function confirmReset(){
  modal(`<h3 class="ttl" style="font-size:26px">${L('Bắt đầu lại?','Start over?','Tout recommencer ?')}</h3><p>${L('Tiến độ của bộ từ này (các chặng đã qua, từ đã thuộc) sẽ bị xoá. Bộ kia và số chuối vẫn giữ nguyên.','Your progress in this set (stages cleared, words learned) will be erased. The other set and your bananas are kept.','Ta progression dans cette liste (étapes, mots appris) sera effacée. L’autre liste et tes bananes sont conservées.')}</p>
  <div class="row"><button class="ghost" data-x>${L('Huỷ','Cancel','Annuler')}</button><button class="btn" id="yes" style="background:var(--coral);box-shadow:0 4px 0 #b9432c;color:#fff">${L('Xoá và chơi lại','Erase and restart','Effacer et recommencer')}</button></div>`,
- b=>b.querySelector('#yes').addEventListener('click',()=>{setS().forEach(s=>delete P.done[s.key]);setS().forEach(s=>{if(P.stars)delete P.stars[s.key]});if(P.at)delete P.at[SET];if(P.home)delete P.home[SET];SETW[SET].forEach(x=>delete P.w[x.id]);save();closeModal();render()}));
+ b=>b.querySelector('#yes').addEventListener('click',()=>{setS().forEach(s=>delete P.done[s.key]);setS().forEach(s=>{if(P.stars)delete P.stars[s.key]});if(P.at)delete P.at[SET];if(P.home)delete P.home[SET];SETW[SET].forEach(x=>{delete P.w[x.id];if(P.srs)delete P.srs[x.id]});save();closeModal();render()}));
 }
 const M=document.getElementById('modal'),MB=document.getElementById('modalBody');
 function modal(html,bind){MB.innerHTML=html;M.classList.remove('hide');MB.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',closeModal));bind?.(MB);MB.querySelector('button')?.focus()}
@@ -880,6 +887,7 @@ function answer(v){
   picked=String(v)}
  S.ans={v,ok,close,picked:q.opts?picked.id:picked};
  (S.log=S.log||[]).push({id:x.id,t:q.t,ok,you:q.opts?((q.t==='fr2vi'||q.t==='listen')?picked.m:picked.w):String(v),right:(q.t==='fr2vi'||q.t==='listen')?x.m:q.t==='build'?x.sent.join(' '):x.w});
+ if(S.first[x.id]===undefined)srsAnswer(x.id,ok);
  // update queue
  const it=S.queue.shift(); const w=ws(x.id);
  if(ok){w.r++;it.k++;it.need--;
@@ -968,15 +976,15 @@ function finish(){
  if(S.key&&!P.done[S.key]){P.done[S.key]=1;gained=S.boss?5:1;P.bananas+=gained}
  const got=firstOk/ids.length>=.9?3:firstOk/ids.length>=.6?2:1,from=S.key,home=!unlocked()&&from===setS()[setS().length-1].key;
  if(from){P.stars=P.stars||{};P.stars[from]=Math.max(P.stars[from]||0,got)}
- ids.forEach(id=>{ws(id).m=1});
+ ids.forEach(id=>{ws(id).m=1});srsSync();if(S.daily)dayMark(S.daily);
  save();header();
- SFX.win();rain(S.boss?60:28);monkeyBurst(S.boss||S.test?3:[0,1,2,4][rnd(4)]);
+ SFX.win();rain(S.boss?60:28);monkeyBurst((S.boss||S.test)&&!S.daily?3:[0,1,2,4][rnd(4)]);
  const log=S.log||[],wasTest=!!S.test;
  const z=S.zone?ZONES.find(q=>q.id===S.zone):null;
  const nz=z?setZ()[setZ().indexOf(z)+1]:null;
  const allDone=!unlocked();
  const nk=unlocked();
- const title=S.test?L('Xong bài kiểm tra!','Test finished!','Test terminé !'):allDone&&S.boss&&sea()?L('Khỉ con đã tới đảo chuối!','The monkey reached Banana Island!','Le singe a atteint l’île aux bananes !'):allDone&&S.boss?L('Khỉ con đã tới buồng chuối!','The monkey reached the bananas!','Le singe a atteint les bananes !'):S.boss?L(`Qua cấp độ ${z.label}!`,`Level ${z.label} passed!`,`Niveau ${z.label} réussi !`):S.weak?L('Ôn xong rồi!','Review done!','Révision terminée !'):L('Qua chặng!','Stage cleared!','Étape réussie !');
+ const daily=S.daily;const title=daily==='r'?L('Ôn xong rồi!','Review done!','Révision terminée !'):daily==='n'?L('Học xong từ mới!','New words learned!','Nouveaux mots appris !'):S.test?L('Xong bài kiểm tra!','Test finished!','Test terminé !'):allDone&&S.boss&&sea()?L('Khỉ con đã tới đảo chuối!','The monkey reached Banana Island!','Le singe a atteint l’île aux bananes !'):allDone&&S.boss?L('Khỉ con đã tới buồng chuối!','The monkey reached the bananas!','Le singe a atteint les bananes !'):S.boss?L(`Qua cấp độ ${z.label}!`,`Level ${z.label} passed!`,`Niveau ${z.label} réussi !`):S.weak?L('Ôn xong rồi!','Review done!','Révision terminée !'):L('Qua chặng!','Stage cleared!','Étape réussie !');
  const missed=S.missed.map(id=>W[id]);
  app.innerHTML=`<div class="wrap"><div class="card end">
   <svg class="mkbig" viewBox="0 0 120 120"><use href="#${allDone&&S.boss&&!S.test?(sea()?'isle':'bunch'):sea()?'boat':'monkey'}"/></svg>
@@ -986,9 +994,9 @@ function finish(){
   ${S.boss&&!S.test&&!allDone&&sea()&&nz?`<p>${L(`Đường tới ${nz.tv} đã mở.`,`The way to the ${nz.te} is open.`,`La route vers ${nz.tf} est ouverte.`)}</p>`:S.boss&&!S.test&&!allDone&&!sea()?`<p>${L('Cửa vào '+esc(ZONES[ZONES.indexOf(z)+1]?.name||'')+' đã mở.','The way to the '+esc(ZONES[ZONES.indexOf(z)+1]?.name||'')+' is open.','Le chemin vers la '+esc(ZONES[ZONES.indexOf(z)+1]?.name||'')+' est ouvert.')}</p>`:''}
   ${missed.length?`<h3 class="ttl" style="font-size:20px;margin-top:10px">${L('Những từ bạn đã sai (đã được đưa vào mục ôn tập)','Words you missed (added to your review list)','Mots ratés (ajoutés à ta liste de révision)')}</h3><ul class="list">${missed.map(x=>`<li><b>${esc(x.w)}</b> = ${esc(x.m)}</li>`).join('')}</ul>`:`<p>${L('Không sai từ nào. Tuyệt vời!','No mistakes. Amazing!','Aucune erreur. Incroyable !')}</p>`}
   <div class="row" style="justify-content:center">
-   ${ids.length?`<button class="ghost" id="tst">${L('Kiểm tra lại chặng này','Test me on this stage','Faire un test de l’étape')}</button><button class="ghost" id="wr">${L('Tự đặt câu','Write my own sentences','Écrire mes phrases')}</button>`:''}
-   <button class="ghost" id="map">${TAB==='map'?L('Về bản đồ','Back to map','Retour à la carte'):tabName(TAB)}</button>
-   ${nk||home?`<button class="btn" id="nx">${!nk?(sea()?L('Lên đảo chuối','Land on Banana Island','Débarquer sur l’île'):L('Tới lấy chuối','Go get the bananas','Va chercher les bananes')):L('Đi tiếp','Continue the journey','Continuer le voyage')} →</button>`:''}
+   ${ids.length?`<button class="ghost" id="tst">${L('Kiểm tra lại các từ này','Test me on these words','Me tester sur ces mots')}</button><button class="ghost" id="wr">${L('Tự đặt câu','Write my own sentences','Écrire mes phrases')}</button>`:''}
+   <button class="${daily?'btn':'ghost'}" id="map">${TAB==='map'?L('Về bản đồ','Back to map','Retour à la carte'):tabName(TAB)}</button>
+   ${!daily&&(nk||home)?`<button class="btn" id="nx">${!nk?(sea()?L('Lên đảo chuối','Land on Banana Island','Débarquer sur l’île'):L('Tới lấy chuối','Go get the bananas','Va chercher les bananes')):L('Đi tiếp','Continue the journey','Continuer le voyage')} →</button>`:''}
   </div>
   ${log.length?`<details class="rev" style="text-align:left;margin-top:16px"><summary class="ttl" style="font-size:20px;cursor:pointer">${L('Xem lại câu trả lời','Review my answers','Revoir mes réponses')} (${log.filter(a=>a.ok).length}/${log.length} ✓)</summary><ul class="list">${log.map(a=>`<li class="${a.ok?'ok':'no'}">${a.ok?'✅':'❌'} <b>${esc(W[a.id].w)}</b> · ${L('Bạn trả lời','You answered','Ta réponse')}: <i>${esc(a.you||'—')}</i>${a.ok?'':` · ${L('Đáp án','Answer','Réponse')}: <b class="r">${esc(a.right)}</b>`}</li>`).join('')}</ul></details>`:''}
  </div></div>`;

@@ -1,0 +1,13 @@
+/* Today page */
+.tdh{display:flex;gap:18px;align-items:center;background:var(--deep);color:#f2fbe9;border-radius:24px;padding:16px 22px;margin-bottom:16px}
+.tdh>svg{width:120px;height:120px;flex:none}.tdh>div{flex:1}.tdh h2{font-size:32px}.tdh p{margin:6px 0 12px;font-weight:700}
+.wk{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0;padding:0;max-width:420px}
+.wk li{text-align:center;font-size:12px;font-weight:700}.wk span{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 3px;border-radius:50%;background:rgba(255,255,255,.14);font-size:17px}
+.wk .on span{background:var(--ban)}.wk .now span{outline:2px solid #fff;outline-offset:2px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px}
+.steps .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:var(--bg)}
+.steps .done .ic{background:#247a43;color:#fff;font-weight:800}.steps h3{font-size:22px}.steps p{margin:4px 0 0;color:var(--soft)}
+@media(max-width:640px){.tdh{padding:14px;gap:10px}.tdh>svg{width:72px;height:72px}.tdh h2{font-size:25px}.wk{gap:2px}.wk span{width:28px;height:28px;font-size:14px}
+ .steps li{grid-template-columns:44px minmax(0,1fr)}.steps .ic{width:44px;height:44px;font-size:22px}.steps button{grid-column:1/-1}
+ #tabs [data-t=worlds],#tabs [data-t=me]{display:none}} /* on phones: Worlds opens from the map, Progress from Today */
