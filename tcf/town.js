@@ -11,7 +11,7 @@ const tp=()=>{const t=P.tcf||(P.tcf={});for(const f of ['ok','miss','best','run'
 const houseName=k=>({L:L('Nghe','Listening','Écoute'),R:L('Đọc','Reading','Lecture'),S:L('Nói','Speaking','Oral'),W:L('Viết','Writing','Écrit')})[k];
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const setQuiet=q=>{if(tcfQuiet===q)return;tcfQuiet=q;if(q)music(false);else if(musicStarted)music(true)};
-function hashTab(){const [t,v]=location.hash.slice(1).split('-');TV=t==='town'&&'LRSW'.includes(v||'?')?v:null;return TABS.includes(t)?t:'map'}
+function hashTab(){const [t,v]=location.hash.slice(1).split('-');TV=t==='town'&&'LRSW'.includes(v||'?')?v:null;return TABS.includes(t)?t:'today'}
 
 /* stop clocks, sound and the microphone; called every time a page is drawn */
 function tcfStop(){
